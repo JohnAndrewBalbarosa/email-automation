@@ -51,3 +51,4 @@ config/accounts.toml
 *.key
 *.p12
 *.pfx
+drafts/
