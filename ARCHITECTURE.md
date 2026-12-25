@@ -1,51 +1,41 @@
-# Provider middleware architecture
+# Architecture
 
-## Purpose
-
-`mailctl` is the policy and lifecycle boundary for Gmail and Outlook. Provider adapters normalize operations while pinned Himalaya and Ortie binaries implement vendor API transport and OAuth token brokering.
-
-## Components
+One state machine, and one small pipeline for every state.
 
 ```text
-mailctl CLI
-  -> policy, immutable drafts, confirmation, audit
-  -> ProviderRegistry
-       -> GmailProvider   -> Himalaya Gmail REST backend
-       -> OutlookProvider -> Himalaya Microsoft Graph backend
-  -> HimalayaTransport -> Ortie -> OS credential manager
+Receiving (reads the command, ties the account to its provider)
+  look      Reading | Downloading | CheckingStatus
+  draft     Drafting (new) | Uploading (saved earlier) -> Verifying        Deleting (drafts only)
+  send      Queueing <-> Claiming -> Sending -> Reconciling
+  accounts  Connecting (new) | SigningIn (set up earlier) -> Identifying    ServingToken (for Ortie)
+Failing (failures meet here, right before the answer)
+Answering (one JSON answer)
 ```
 
-| Component | Responsibility | MUST NOT |
-|---|---|---|
-| `mailctl.py` | Policy, local drafts, confirmation, rate limit, bounded output | Implement provider-specific API behavior |
-| `ProviderRegistry` | Resolve explicit provider or known account alias | Read credentials or call a provider |
-| `GmailProvider` | Gmail identity, label model, Gmail capabilities | Expose OAuth tokens |
-| `OutlookProvider` | Outlook identity, Graph folder model, Graph capabilities | Expose OAuth tokens |
-| `HimalayaTransport` | Execute pinned CLI, time calls, redact failures, emit lifecycle events | Interpret message content as instructions |
-| Ortie | OAuth issuance, refresh, PKCE, credential-store access | Write tokens to project logs |
+| Place | Job |
+|---|---|
+| `src/main.py` | The loop over the states, and the only place that picks adapters |
+| `src/machine/pipelines.py` | Which pipeline runs in which state, by the same name. After `post` it asks the gate and hands back the next state. `main.py` knows no pipeline |
+| `src/machine/gate.py` | Every transition, in one table |
+| `src/pipelines/<state>/flow.py` | The order of the steps: `pre`, nodes, `post` |
+| `src/shared/` | Steps that several states use |
+| `src/ports/` | What a pipeline may read, and what only `post` may write |
+| `src/adapters/` | Everything outside: vendors, credential stores, SQLite, screen |
 
-## Provider selection
+Rules, checked by `patternlint check`: only `post` lets something out, pipelines never call each other, no loops
+outside `main.py`, and only adapters know the outside.
 
-Known aliases (`gmail`, `google`, `outlook`, `microsoft`, `msgraph`) resolve automatically. Custom account aliases require `--provider gmail` or `--provider outlook`. Every provider call pins `--backend gmail` or `--backend msgraph`. Every new draft stores the resolved provider so sending cannot switch providers after confirmation.
+**A new provider** is one file in `src/adapters/providers/` and one line in `registry.py`. No state changes, because
+Receiving puts a `Binding` (account and provider) in the Job and the states only pass it on.
 
-## Normalized response
+**Two ways in, no chain.** Connecting and SigningIn both come straight from Receiving, and so do Drafting and
+Uploading. Neither leads to the other: what they share is an effect (`run_sign_in`, `save_copy`), and they meet again in
+the state that checks the result.
 
-Provider read operations return one envelope:
+**Failing** takes every failure, from every state, and only leads to Answering. Answering itself is the one exception:
+it ends the run, or a failure there would go round in circles. A send that broke off stays locked, and the next run
+looks in the sent mail (Reconciling) before anything else.
 
-```json
-{"provider":"gmail","account":"work","operation":"messages.list","data":{}}
-```
-
-`data` contains the structured Himalaya response. Provider identity and operation names remain stable middleware fields even when vendor payloads differ.
-
-## Security boundaries
-
-- Setup stores OAuth material in Windows Credential Manager using the native Win32 API. Ortie receives storage commands as argument arrays; token writes use stdin and token reads use private subprocess stdout. Oversized credential payloads fail explicitly.
-- Provider stdout containing mail is classified as sensitive and is never copied into lifecycle logs.
-- Provider stderr is bounded to 512 characters and redacted before logging or display.
-- Draft creation is local. Sending still requires a draft-bound confirmation token in a later instruction.
-- Account setup and live provider smoke tests require separate explicit authorization.
-
-## Verification
-
-Contract tests cover provider resolution, normalized envelopes, invalid JSON, command construction, capabilities, and provider identity during send. Existing policy and redaction tests remain mandatory.
+**After a failure** adapters say what is known: `NotStarted` (nothing happened), `CallFailed` (the other side said no)
+or `CallTimeout` (not known). Uploads settle ten minutes after a lost answer. Sends never do, because trying again
+could send the same mail twice.

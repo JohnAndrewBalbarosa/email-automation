@@ -1,0 +1,575 @@
+@startuml machine
+[*] --> Receiving
+Receiving --> Reading : Read
+Receiving --> Downloading : Download
+Receiving --> CheckingStatus : Status
+Receiving --> Drafting : Draft
+Receiving --> Uploading : Upload
+Receiving --> Deleting : Delete
+Receiving --> Queueing : Send
+Receiving --> Connecting : Account
+Receiving --> SigningIn : SignIn
+Receiving --> ServingToken : Token
+Receiving --> Failing : Failed
+Reading --> Answering : Fetched
+Reading --> Failing : Failed
+Downloading --> Answering : Downloaded
+Downloading --> Failing : Failed
+CheckingStatus --> Answering : Checked
+CheckingStatus --> Failing : Failed
+Drafting --> Verifying : Uploaded
+Drafting --> Verifying : Unknown
+Drafting --> Answering : NotUploaded
+Drafting --> Answering : LocalOnly
+Drafting --> Failing : Failed
+Uploading --> Verifying : Uploaded
+Uploading --> Verifying : Unknown
+Uploading --> Answering : NotUploaded
+Uploading --> Failing : Failed
+Verifying --> Answering : Verified
+Verifying --> Answering : NotThere
+Verifying --> Failing : Failed
+Deleting --> Answering : Asked
+Deleting --> Answering : Deleted
+Deleting --> Answering : Refused
+Deleting --> Failing : Failed
+Queueing --> Claiming : Next
+Queueing --> Reconciling : NeedsCheck
+Queueing --> Answering : Empty
+Queueing --> Failing : Failed
+Claiming --> Sending : Claimed
+Claiming --> Queueing : Refused
+Claiming --> Queueing : RateFull
+Claiming --> Failing : Failed
+Sending --> Queueing : Sent
+Sending --> Queueing : NotSent
+Sending --> Reconciling : Unknown
+Sending --> Failing : Failed
+Reconciling --> Queueing : Settled
+Reconciling --> Failing : Failed
+Connecting --> Identifying : SignedIn
+Connecting --> Answering : ConfigOnly
+Connecting --> Failing : Failed
+SigningIn --> Identifying : SignedIn
+SigningIn --> Failing : Failed
+Identifying --> Answering : Identified
+Identifying --> Answering : WrongOwner
+Identifying --> Failing : Failed
+ServingToken --> Done : Served
+ServingToken --> Failing : Failed
+Failing --> Answering : Handled
+Failing --> Answering : Failed
+Answering --> Done : Answered
+Answering --> Waiting : StillQueued
+Answering --> Done : Failed
+Done --> [*]
+@enduml
+
+@startuml receiving
+component "pipelines/receiving/pre.py" as pipelines_sreceiving_spre_dpy
+component "pipelines/receiving/parse_args.py" as pipelines_sreceiving_sparse__args_dpy
+component "pipelines/receiving/load_policy.py" as pipelines_sreceiving_sload__policy_dpy
+component "pipelines/receiving/bind_account.py" as pipelines_sreceiving_sbind__account_dpy
+component "pipelines/receiving/pick_route.py" as pipelines_sreceiving_spick__route_dpy
+component "pipelines/receiving/post.py" as pipelines_sreceiving_spost_dpy
+pipelines_sreceiving_spre_dpy --> pipelines_sreceiving_sparse__args_dpy
+pipelines_sreceiving_spre_dpy --> pipelines_sreceiving_sload__policy_dpy
+pipelines_sreceiving_sparse__args_dpy --> pipelines_sreceiving_sbind__account_dpy
+pipelines_sreceiving_sbind__account_dpy --> pipelines_sreceiving_spick__route_dpy
+pipelines_sreceiving_sload__policy_dpy --> pipelines_sreceiving_spick__route_dpy
+pipelines_sreceiving_spick__route_dpy --> pipelines_sreceiving_spost_dpy
+@enduml
+
+@startuml reading
+component "pipelines/reading/pre.py" as pipelines_sreading_spre_dpy
+component "pipelines/reading/fetch_mail.py" as pipelines_sreading_sfetch__mail_dpy
+component "pipelines/reading/trim_body.py" as pipelines_sreading_strim__body_dpy
+component "pipelines/reading/post.py" as pipelines_sreading_spost_dpy
+pipelines_sreading_spre_dpy --> pipelines_sreading_sfetch__mail_dpy
+pipelines_sreading_sfetch__mail_dpy --> pipelines_sreading_strim__body_dpy
+pipelines_sreading_strim__body_dpy --> pipelines_sreading_spost_dpy
+@enduml
+
+@startuml downloading
+component "pipelines/downloading/pre.py" as pipelines_sdownloading_spre_dpy
+component "pipelines/downloading/check_folder.py" as pipelines_sdownloading_scheck__folder_dpy
+component "pipelines/downloading/post.py" as pipelines_sdownloading_spost_dpy
+pipelines_sdownloading_spre_dpy --> pipelines_sdownloading_scheck__folder_dpy
+pipelines_sdownloading_scheck__folder_dpy --> pipelines_sdownloading_spost_dpy
+@enduml
+
+@startuml checking_status
+component "pipelines/checking_status/pre.py" as pipelines_schecking__status_spre_dpy
+component "pipelines/checking_status/load_state.py" as pipelines_schecking__status_sload__state_dpy
+component "pipelines/checking_status/build_status.py" as pipelines_schecking__status_sbuild__status_dpy
+component "pipelines/checking_status/post.py" as pipelines_schecking__status_spost_dpy
+pipelines_schecking__status_spre_dpy --> pipelines_schecking__status_sload__state_dpy
+pipelines_schecking__status_sload__state_dpy --> pipelines_schecking__status_sbuild__status_dpy
+pipelines_schecking__status_sbuild__status_dpy --> pipelines_schecking__status_spost_dpy
+@enduml
+
+@startuml drafting
+component "pipelines/drafting/pre.py" as pipelines_sdrafting_spre_dpy
+component "pipelines/drafting/load_original.py" as pipelines_sdrafting_sload__original_dpy
+component "pipelines/drafting/load_files.py" as pipelines_sdrafting_sload__files_dpy
+component "pipelines/drafting/pick_recipients.py" as pipelines_sdrafting_spick__recipients_dpy
+component "pipelines/drafting/check_files.py" as pipelines_sdrafting_scheck__files_dpy
+component "shared/nodes/check_recipients.py" as shared_snodes_scheck__recipients_dpy
+component "pipelines/drafting/build_message.py" as pipelines_sdrafting_sbuild__message_dpy
+component "pipelines/drafting/post.py" as pipelines_sdrafting_spost_dpy
+pipelines_sdrafting_spre_dpy --> pipelines_sdrafting_sload__original_dpy
+pipelines_sdrafting_spre_dpy --> pipelines_sdrafting_sload__files_dpy
+pipelines_sdrafting_sload__original_dpy --> pipelines_sdrafting_spick__recipients_dpy
+pipelines_sdrafting_sload__files_dpy --> pipelines_sdrafting_scheck__files_dpy
+pipelines_sdrafting_spick__recipients_dpy --> shared_snodes_scheck__recipients_dpy
+pipelines_sdrafting_scheck__files_dpy --> pipelines_sdrafting_sbuild__message_dpy
+shared_snodes_scheck__recipients_dpy --> pipelines_sdrafting_sbuild__message_dpy
+pipelines_sdrafting_sbuild__message_dpy --> pipelines_sdrafting_spost_dpy
+@enduml
+
+@startuml uploading
+component "pipelines/uploading/pre.py" as pipelines_suploading_spre_dpy
+component "shared/nodes/load_draft.py" as shared_snodes_sload__draft_dpy
+component "shared/nodes/check_content.py" as shared_snodes_scheck__content_dpy
+component "shared/nodes/check_recipients.py" as shared_snodes_scheck__recipients_dpy
+component "pipelines/uploading/post.py" as pipelines_suploading_spost_dpy
+pipelines_suploading_spre_dpy --> shared_snodes_sload__draft_dpy
+shared_snodes_sload__draft_dpy --> shared_snodes_scheck__content_dpy
+shared_snodes_sload__draft_dpy --> shared_snodes_scheck__recipients_dpy
+shared_snodes_scheck__content_dpy --> pipelines_suploading_spost_dpy
+shared_snodes_scheck__recipients_dpy --> pipelines_suploading_spost_dpy
+@enduml
+
+@startuml verifying
+component "pipelines/verifying/pre.py" as pipelines_sverifying_spre_dpy
+component "shared/nodes/find_remote.py" as shared_snodes_sfind__remote_dpy
+component "shared/nodes/decide_outcome.py" as shared_snodes_sdecide__outcome_dpy
+component "pipelines/verifying/post.py" as pipelines_sverifying_spost_dpy
+pipelines_sverifying_spre_dpy --> shared_snodes_sfind__remote_dpy
+shared_snodes_sfind__remote_dpy --> shared_snodes_sdecide__outcome_dpy
+shared_snodes_sdecide__outcome_dpy --> pipelines_sverifying_spost_dpy
+@enduml
+
+@startuml deleting
+component "pipelines/deleting/pre.py" as pipelines_sdeleting_spre_dpy
+component "shared/nodes/load_draft.py" as shared_snodes_sload__draft_dpy
+component "shared/nodes/find_remote.py" as shared_snodes_sfind__remote_dpy
+component "pipelines/deleting/check_deletable.py" as pipelines_sdeleting_scheck__deletable_dpy
+component "pipelines/deleting/post.py" as pipelines_sdeleting_spost_dpy
+pipelines_sdeleting_spre_dpy --> shared_snodes_sload__draft_dpy
+shared_snodes_sload__draft_dpy --> shared_snodes_sfind__remote_dpy
+shared_snodes_sfind__remote_dpy --> pipelines_sdeleting_scheck__deletable_dpy
+pipelines_sdeleting_scheck__deletable_dpy --> pipelines_sdeleting_spost_dpy
+@enduml
+
+@startuml queueing
+component "pipelines/queueing/pre.py" as pipelines_squeueing_spre_dpy
+component "pipelines/queueing/load_queue.py" as pipelines_squeueing_sload__queue_dpy
+component "pipelines/queueing/pick_next.py" as pipelines_squeueing_spick__next_dpy
+component "pipelines/queueing/post.py" as pipelines_squeueing_spost_dpy
+pipelines_squeueing_spre_dpy --> pipelines_squeueing_sload__queue_dpy
+pipelines_squeueing_sload__queue_dpy --> pipelines_squeueing_spick__next_dpy
+pipelines_squeueing_spick__next_dpy --> pipelines_squeueing_spost_dpy
+@enduml
+
+@startuml claiming
+component "pipelines/claiming/pre.py" as pipelines_sclaiming_spre_dpy
+component "shared/nodes/load_draft.py" as shared_snodes_sload__draft_dpy
+component "pipelines/claiming/check_token.py" as pipelines_sclaiming_scheck__token_dpy
+component "shared/nodes/check_content.py" as shared_snodes_scheck__content_dpy
+component "shared/nodes/find_remote.py" as shared_snodes_sfind__remote_dpy
+component "pipelines/claiming/post.py" as pipelines_sclaiming_spost_dpy
+pipelines_sclaiming_spre_dpy --> shared_snodes_sload__draft_dpy
+shared_snodes_sload__draft_dpy --> pipelines_sclaiming_scheck__token_dpy
+shared_snodes_sload__draft_dpy --> shared_snodes_scheck__content_dpy
+shared_snodes_sload__draft_dpy --> shared_snodes_sfind__remote_dpy
+pipelines_sclaiming_scheck__token_dpy --> pipelines_sclaiming_spost_dpy
+shared_snodes_scheck__content_dpy --> pipelines_sclaiming_spost_dpy
+shared_snodes_sfind__remote_dpy --> pipelines_sclaiming_spost_dpy
+@enduml
+
+@startuml sending
+component "pipelines/sending/pre.py" as pipelines_ssending_spre_dpy
+component "shared/nodes/load_draft.py" as shared_snodes_sload__draft_dpy
+component "pipelines/sending/post.py" as pipelines_ssending_spost_dpy
+pipelines_ssending_spre_dpy --> shared_snodes_sload__draft_dpy
+shared_snodes_sload__draft_dpy --> pipelines_ssending_spost_dpy
+@enduml
+
+@startuml reconciling
+component "pipelines/reconciling/pre.py" as pipelines_sreconciling_spre_dpy
+component "shared/nodes/load_draft.py" as shared_snodes_sload__draft_dpy
+component "pipelines/reconciling/find_sent.py" as pipelines_sreconciling_sfind__sent_dpy
+component "shared/nodes/decide_outcome.py" as shared_snodes_sdecide__outcome_dpy
+component "pipelines/reconciling/post.py" as pipelines_sreconciling_spost_dpy
+pipelines_sreconciling_spre_dpy --> shared_snodes_sload__draft_dpy
+pipelines_sreconciling_spre_dpy --> pipelines_sreconciling_sfind__sent_dpy
+shared_snodes_sload__draft_dpy --> pipelines_sreconciling_sfind__sent_dpy
+pipelines_sreconciling_sfind__sent_dpy --> shared_snodes_sdecide__outcome_dpy
+shared_snodes_sdecide__outcome_dpy --> pipelines_sreconciling_spost_dpy
+@enduml
+
+@startuml connecting
+component "pipelines/connecting/pre.py" as pipelines_sconnecting_spre_dpy
+component "pipelines/connecting/load_client.py" as pipelines_sconnecting_sload__client_dpy
+component "pipelines/connecting/build_config.py" as pipelines_sconnecting_sbuild__config_dpy
+component "pipelines/connecting/post.py" as pipelines_sconnecting_spost_dpy
+pipelines_sconnecting_spre_dpy --> pipelines_sconnecting_sload__client_dpy
+pipelines_sconnecting_sload__client_dpy --> pipelines_sconnecting_sbuild__config_dpy
+pipelines_sconnecting_sbuild__config_dpy --> pipelines_sconnecting_spost_dpy
+@enduml
+
+@startuml signing_in
+component "pipelines/signing_in/pre.py" as pipelines_ssigning__in_spre_dpy
+component "pipelines/signing_in/post.py" as pipelines_ssigning__in_spost_dpy
+pipelines_ssigning__in_spre_dpy --> pipelines_ssigning__in_spost_dpy
+@enduml
+
+@startuml identifying
+component "pipelines/identifying/pre.py" as pipelines_sidentifying_spre_dpy
+component "pipelines/identifying/load_profile.py" as pipelines_sidentifying_sload__profile_dpy
+component "pipelines/identifying/match_owner.py" as pipelines_sidentifying_smatch__owner_dpy
+component "pipelines/identifying/post.py" as pipelines_sidentifying_spost_dpy
+pipelines_sidentifying_spre_dpy --> pipelines_sidentifying_sload__profile_dpy
+pipelines_sidentifying_sload__profile_dpy --> pipelines_sidentifying_smatch__owner_dpy
+pipelines_sidentifying_smatch__owner_dpy --> pipelines_sidentifying_spost_dpy
+@enduml
+
+@startuml serving_token
+component "pipelines/serving_token/pre.py" as pipelines_sserving__token_spre_dpy
+component "pipelines/serving_token/load_secret.py" as pipelines_sserving__token_sload__secret_dpy
+component "pipelines/serving_token/post.py" as pipelines_sserving__token_spost_dpy
+pipelines_sserving__token_spre_dpy --> pipelines_sserving__token_sload__secret_dpy
+pipelines_sserving__token_sload__secret_dpy --> pipelines_sserving__token_spost_dpy
+@enduml
+
+@startuml failing
+component "pipelines/failing/pre.py" as pipelines_sfailing_spre_dpy
+component "pipelines/failing/build_failure.py" as pipelines_sfailing_sbuild__failure_dpy
+component "pipelines/failing/post.py" as pipelines_sfailing_spost_dpy
+pipelines_sfailing_spre_dpy --> pipelines_sfailing_sbuild__failure_dpy
+pipelines_sfailing_sbuild__failure_dpy --> pipelines_sfailing_spost_dpy
+@enduml
+
+@startuml answering
+component "pipelines/answering/pre.py" as pipelines_sanswering_spre_dpy
+component "pipelines/answering/build_reply.py" as pipelines_sanswering_sbuild__reply_dpy
+component "pipelines/answering/post.py" as pipelines_sanswering_spost_dpy
+pipelines_sanswering_spre_dpy --> pipelines_sanswering_sbuild__reply_dpy
+pipelines_sanswering_sbuild__reply_dpy --> pipelines_sanswering_spost_dpy
+@enduml
+
+@startuml files
+component "main.py" as main_dpy
+component "adapters/accounts/browser.py" as adapters_saccounts_sbrowser_dpy
+component "adapters/accounts/ortie.py" as adapters_saccounts_sortie_dpy
+component "adapters/accounts/toml_config.py" as adapters_saccounts_stoml__config_dpy
+component "adapters/console/terminal.py" as adapters_sconsole_sterminal_dpy
+component "adapters/credentials/base.py" as adapters_scredentials_sbase_dpy
+component "adapters/credentials/private_file.py" as adapters_scredentials_sprivate__file_dpy
+component "adapters/credentials/registry.py" as adapters_scredentials_sregistry_dpy
+component "adapters/credentials/secret_tool.py" as adapters_scredentials_ssecret__tool_dpy
+component "adapters/credentials/windows.py" as adapters_scredentials_swindows_dpy
+component "adapters/providers/base.py" as adapters_sproviders_sbase_dpy
+component "adapters/providers/gmail.py" as adapters_sproviders_sgmail_dpy
+component "adapters/providers/himalaya.py" as adapters_sproviders_shimalaya_dpy
+component "adapters/providers/outlook.py" as adapters_sproviders_soutlook_dpy
+component "adapters/providers/outlook_graph.py" as adapters_sproviders_soutlook__graph_dpy
+component "adapters/providers/outlook_imap.py" as adapters_sproviders_soutlook__imap_dpy
+component "adapters/providers/registry.py" as adapters_sproviders_sregistry_dpy
+component "adapters/storage/disk.py" as adapters_sstorage_sdisk_dpy
+component "adapters/storage/event_log.py" as adapters_sstorage_sevent__log_dpy
+component "adapters/storage/mail_store.py" as adapters_sstorage_smail__store_dpy
+component "adapters/storage/sqlite.py" as adapters_sstorage_ssqlite_dpy
+component "machine/gate.py" as machine_sgate_dpy
+component "machine/job.py" as machine_sjob_dpy
+component "machine/pipelines.py" as machine_spipelines_dpy
+component "machine/state.py" as machine_sstate_dpy
+component "pipelines/answering/build_reply.py" as pipelines_sanswering_sbuild__reply_dpy
+component "pipelines/answering/flow.py" as pipelines_sanswering_sflow_dpy
+component "pipelines/answering/post.py" as pipelines_sanswering_spost_dpy
+component "pipelines/answering/pre.py" as pipelines_sanswering_spre_dpy
+component "pipelines/checking_status/build_status.py" as pipelines_schecking__status_sbuild__status_dpy
+component "pipelines/checking_status/flow.py" as pipelines_schecking__status_sflow_dpy
+component "pipelines/checking_status/load_state.py" as pipelines_schecking__status_sload__state_dpy
+component "pipelines/checking_status/post.py" as pipelines_schecking__status_spost_dpy
+component "pipelines/checking_status/pre.py" as pipelines_schecking__status_spre_dpy
+component "pipelines/claiming/check_token.py" as pipelines_sclaiming_scheck__token_dpy
+component "pipelines/claiming/flow.py" as pipelines_sclaiming_sflow_dpy
+component "pipelines/claiming/post.py" as pipelines_sclaiming_spost_dpy
+component "pipelines/claiming/pre.py" as pipelines_sclaiming_spre_dpy
+component "pipelines/connecting/build_config.py" as pipelines_sconnecting_sbuild__config_dpy
+component "pipelines/connecting/flow.py" as pipelines_sconnecting_sflow_dpy
+component "pipelines/connecting/load_client.py" as pipelines_sconnecting_sload__client_dpy
+component "pipelines/connecting/post.py" as pipelines_sconnecting_spost_dpy
+component "pipelines/connecting/pre.py" as pipelines_sconnecting_spre_dpy
+component "pipelines/deleting/check_deletable.py" as pipelines_sdeleting_scheck__deletable_dpy
+component "pipelines/deleting/flow.py" as pipelines_sdeleting_sflow_dpy
+component "pipelines/deleting/post.py" as pipelines_sdeleting_spost_dpy
+component "pipelines/deleting/pre.py" as pipelines_sdeleting_spre_dpy
+component "pipelines/downloading/check_folder.py" as pipelines_sdownloading_scheck__folder_dpy
+component "pipelines/downloading/flow.py" as pipelines_sdownloading_sflow_dpy
+component "pipelines/downloading/post.py" as pipelines_sdownloading_spost_dpy
+component "pipelines/downloading/pre.py" as pipelines_sdownloading_spre_dpy
+component "pipelines/drafting/build_message.py" as pipelines_sdrafting_sbuild__message_dpy
+component "pipelines/drafting/check_files.py" as pipelines_sdrafting_scheck__files_dpy
+component "pipelines/drafting/flow.py" as pipelines_sdrafting_sflow_dpy
+component "pipelines/drafting/load_files.py" as pipelines_sdrafting_sload__files_dpy
+component "pipelines/drafting/load_original.py" as pipelines_sdrafting_sload__original_dpy
+component "pipelines/drafting/pick_recipients.py" as pipelines_sdrafting_spick__recipients_dpy
+component "pipelines/drafting/post.py" as pipelines_sdrafting_spost_dpy
+component "pipelines/drafting/pre.py" as pipelines_sdrafting_spre_dpy
+component "pipelines/failing/build_failure.py" as pipelines_sfailing_sbuild__failure_dpy
+component "pipelines/failing/flow.py" as pipelines_sfailing_sflow_dpy
+component "pipelines/failing/post.py" as pipelines_sfailing_spost_dpy
+component "pipelines/failing/pre.py" as pipelines_sfailing_spre_dpy
+component "pipelines/identifying/flow.py" as pipelines_sidentifying_sflow_dpy
+component "pipelines/identifying/load_profile.py" as pipelines_sidentifying_sload__profile_dpy
+component "pipelines/identifying/match_owner.py" as pipelines_sidentifying_smatch__owner_dpy
+component "pipelines/identifying/post.py" as pipelines_sidentifying_spost_dpy
+component "pipelines/identifying/pre.py" as pipelines_sidentifying_spre_dpy
+component "pipelines/queueing/flow.py" as pipelines_squeueing_sflow_dpy
+component "pipelines/queueing/load_queue.py" as pipelines_squeueing_sload__queue_dpy
+component "pipelines/queueing/pick_next.py" as pipelines_squeueing_spick__next_dpy
+component "pipelines/queueing/post.py" as pipelines_squeueing_spost_dpy
+component "pipelines/queueing/pre.py" as pipelines_squeueing_spre_dpy
+component "pipelines/reading/fetch_mail.py" as pipelines_sreading_sfetch__mail_dpy
+component "pipelines/reading/flow.py" as pipelines_sreading_sflow_dpy
+component "pipelines/reading/post.py" as pipelines_sreading_spost_dpy
+component "pipelines/reading/pre.py" as pipelines_sreading_spre_dpy
+component "pipelines/reading/trim_body.py" as pipelines_sreading_strim__body_dpy
+component "pipelines/receiving/bind_account.py" as pipelines_sreceiving_sbind__account_dpy
+component "pipelines/receiving/flow.py" as pipelines_sreceiving_sflow_dpy
+component "pipelines/receiving/load_policy.py" as pipelines_sreceiving_sload__policy_dpy
+component "pipelines/receiving/parse_args.py" as pipelines_sreceiving_sparse__args_dpy
+component "pipelines/receiving/pick_route.py" as pipelines_sreceiving_spick__route_dpy
+component "pipelines/receiving/post.py" as pipelines_sreceiving_spost_dpy
+component "pipelines/receiving/pre.py" as pipelines_sreceiving_spre_dpy
+component "pipelines/reconciling/find_sent.py" as pipelines_sreconciling_sfind__sent_dpy
+component "pipelines/reconciling/flow.py" as pipelines_sreconciling_sflow_dpy
+component "pipelines/reconciling/post.py" as pipelines_sreconciling_spost_dpy
+component "pipelines/reconciling/pre.py" as pipelines_sreconciling_spre_dpy
+component "pipelines/sending/flow.py" as pipelines_ssending_sflow_dpy
+component "pipelines/sending/post.py" as pipelines_ssending_spost_dpy
+component "pipelines/sending/pre.py" as pipelines_ssending_spre_dpy
+component "pipelines/serving_token/flow.py" as pipelines_sserving__token_sflow_dpy
+component "pipelines/serving_token/load_secret.py" as pipelines_sserving__token_sload__secret_dpy
+component "pipelines/serving_token/post.py" as pipelines_sserving__token_spost_dpy
+component "pipelines/serving_token/pre.py" as pipelines_sserving__token_spre_dpy
+component "pipelines/signing_in/flow.py" as pipelines_ssigning__in_sflow_dpy
+component "pipelines/signing_in/post.py" as pipelines_ssigning__in_spost_dpy
+component "pipelines/signing_in/pre.py" as pipelines_ssigning__in_spre_dpy
+component "pipelines/uploading/flow.py" as pipelines_suploading_sflow_dpy
+component "pipelines/uploading/post.py" as pipelines_suploading_spost_dpy
+component "pipelines/uploading/pre.py" as pipelines_suploading_spre_dpy
+component "pipelines/verifying/flow.py" as pipelines_sverifying_sflow_dpy
+component "pipelines/verifying/post.py" as pipelines_sverifying_spost_dpy
+component "pipelines/verifying/pre.py" as pipelines_sverifying_spre_dpy
+component "ports/errors.py" as ports_serrors_dpy
+component "ports/ports.py" as ports_sports_dpy
+component "ports/read.py" as ports_sread_dpy
+component "ports/write.py" as ports_swrite_dpy
+component "shared/effects/run_sign_in.py" as shared_seffects_srun__sign__in_dpy
+component "shared/effects/save_copy.py" as shared_seffects_ssave__copy_dpy
+component "shared/effects/save_outcome.py" as shared_seffects_ssave__outcome_dpy
+component "shared/effects/write_log.py" as shared_seffects_swrite__log_dpy
+component "shared/nodes/check_alias.py" as shared_snodes_scheck__alias_dpy
+component "shared/nodes/check_content.py" as shared_snodes_scheck__content_dpy
+component "shared/nodes/check_recipients.py" as shared_snodes_scheck__recipients_dpy
+component "shared/nodes/decide_outcome.py" as shared_snodes_sdecide__outcome_dpy
+component "shared/nodes/find_remote.py" as shared_snodes_sfind__remote_dpy
+component "shared/nodes/find_tool.py" as shared_snodes_sfind__tool_dpy
+component "shared/nodes/load_draft.py" as shared_snodes_sload__draft_dpy
+component "shared/nodes/redact_text.py" as shared_snodes_sredact__text_dpy
+main_dpy --> adapters_saccounts_sortie_dpy
+main_dpy --> adapters_saccounts_stoml__config_dpy
+main_dpy --> adapters_sconsole_sterminal_dpy
+main_dpy --> adapters_scredentials_sregistry_dpy
+main_dpy --> adapters_sproviders_shimalaya_dpy
+main_dpy --> adapters_sproviders_sregistry_dpy
+main_dpy --> adapters_sstorage_sdisk_dpy
+main_dpy --> adapters_sstorage_sevent__log_dpy
+main_dpy --> adapters_sstorage_smail__store_dpy
+main_dpy --> adapters_sstorage_ssqlite_dpy
+main_dpy --> machine_sjob_dpy
+main_dpy --> machine_spipelines_dpy
+main_dpy --> machine_sstate_dpy
+main_dpy --> ports_sports_dpy
+main_dpy --> ports_sread_dpy
+main_dpy --> ports_swrite_dpy
+adapters_saccounts_sortie_dpy --> adapters_saccounts_sbrowser_dpy
+adapters_saccounts_sortie_dpy --> ports_serrors_dpy
+adapters_saccounts_sortie_dpy --> shared_snodes_sfind__tool_dpy
+adapters_scredentials_sprivate__file_dpy --> adapters_scredentials_sbase_dpy
+adapters_scredentials_sregistry_dpy --> adapters_scredentials_sprivate__file_dpy
+adapters_scredentials_sregistry_dpy --> adapters_scredentials_ssecret__tool_dpy
+adapters_scredentials_sregistry_dpy --> adapters_scredentials_swindows_dpy
+adapters_scredentials_ssecret__tool_dpy --> adapters_scredentials_sbase_dpy
+adapters_scredentials_swindows_dpy --> adapters_scredentials_sbase_dpy
+adapters_sproviders_sbase_dpy --> ports_serrors_dpy
+adapters_sproviders_sgmail_dpy --> adapters_sproviders_sbase_dpy
+adapters_sproviders_sgmail_dpy --> ports_serrors_dpy
+adapters_sproviders_shimalaya_dpy --> ports_serrors_dpy
+adapters_sproviders_shimalaya_dpy --> shared_snodes_sfind__tool_dpy
+adapters_sproviders_shimalaya_dpy --> shared_snodes_sredact__text_dpy
+adapters_sproviders_soutlook_dpy --> adapters_sproviders_soutlook__graph_dpy
+adapters_sproviders_soutlook_dpy --> adapters_sproviders_soutlook__imap_dpy
+adapters_sproviders_soutlook__graph_dpy --> adapters_sproviders_sbase_dpy
+adapters_sproviders_soutlook__graph_dpy --> ports_serrors_dpy
+adapters_sproviders_soutlook__imap_dpy --> adapters_sproviders_sbase_dpy
+adapters_sproviders_soutlook__imap_dpy --> ports_serrors_dpy
+adapters_sproviders_sregistry_dpy --> adapters_sproviders_sgmail_dpy
+adapters_sproviders_sregistry_dpy --> adapters_sproviders_soutlook_dpy
+adapters_sproviders_sregistry_dpy --> machine_sjob_dpy
+adapters_sproviders_sregistry_dpy --> ports_serrors_dpy
+adapters_sproviders_sregistry_dpy --> ports_sread_dpy
+machine_sgate_dpy --> machine_sstate_dpy
+machine_spipelines_dpy --> machine_sgate_dpy
+machine_spipelines_dpy --> machine_sstate_dpy
+machine_spipelines_dpy --> pipelines_sanswering_sflow_dpy
+machine_spipelines_dpy --> pipelines_schecking__status_sflow_dpy
+machine_spipelines_dpy --> pipelines_sclaiming_sflow_dpy
+machine_spipelines_dpy --> pipelines_sconnecting_sflow_dpy
+machine_spipelines_dpy --> pipelines_sdeleting_sflow_dpy
+machine_spipelines_dpy --> pipelines_sdownloading_sflow_dpy
+machine_spipelines_dpy --> pipelines_sdrafting_sflow_dpy
+machine_spipelines_dpy --> pipelines_sfailing_sflow_dpy
+machine_spipelines_dpy --> pipelines_sidentifying_sflow_dpy
+machine_spipelines_dpy --> pipelines_squeueing_sflow_dpy
+machine_spipelines_dpy --> pipelines_sreading_sflow_dpy
+machine_spipelines_dpy --> pipelines_sreceiving_sflow_dpy
+machine_spipelines_dpy --> pipelines_sreconciling_sflow_dpy
+machine_spipelines_dpy --> pipelines_ssending_sflow_dpy
+machine_spipelines_dpy --> pipelines_sserving__token_sflow_dpy
+machine_spipelines_dpy --> pipelines_ssigning__in_sflow_dpy
+machine_spipelines_dpy --> pipelines_suploading_sflow_dpy
+machine_spipelines_dpy --> pipelines_sverifying_sflow_dpy
+pipelines_sanswering_sbuild__reply_dpy --> shared_snodes_sredact__text_dpy
+pipelines_sanswering_sflow_dpy --> pipelines_sanswering_sbuild__reply_dpy
+pipelines_sanswering_sflow_dpy --> pipelines_sanswering_spost_dpy
+pipelines_sanswering_sflow_dpy --> pipelines_sanswering_spre_dpy
+pipelines_sanswering_spost_dpy --> machine_sstate_dpy
+pipelines_sanswering_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_schecking__status_sflow_dpy --> pipelines_schecking__status_sbuild__status_dpy
+pipelines_schecking__status_sflow_dpy --> pipelines_schecking__status_sload__state_dpy
+pipelines_schecking__status_sflow_dpy --> pipelines_schecking__status_spost_dpy
+pipelines_schecking__status_sflow_dpy --> pipelines_schecking__status_spre_dpy
+pipelines_schecking__status_spost_dpy --> machine_sstate_dpy
+pipelines_schecking__status_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_sclaiming_sflow_dpy --> pipelines_sclaiming_scheck__token_dpy
+pipelines_sclaiming_sflow_dpy --> pipelines_sclaiming_spost_dpy
+pipelines_sclaiming_sflow_dpy --> pipelines_sclaiming_spre_dpy
+pipelines_sclaiming_sflow_dpy --> shared_snodes_scheck__content_dpy
+pipelines_sclaiming_sflow_dpy --> shared_snodes_sfind__remote_dpy
+pipelines_sclaiming_sflow_dpy --> shared_snodes_sload__draft_dpy
+pipelines_sclaiming_spost_dpy --> machine_sstate_dpy
+pipelines_sclaiming_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_sconnecting_sflow_dpy --> pipelines_sconnecting_sbuild__config_dpy
+pipelines_sconnecting_sflow_dpy --> pipelines_sconnecting_sload__client_dpy
+pipelines_sconnecting_sflow_dpy --> pipelines_sconnecting_spost_dpy
+pipelines_sconnecting_sflow_dpy --> pipelines_sconnecting_spre_dpy
+pipelines_sconnecting_spost_dpy --> machine_sstate_dpy
+pipelines_sconnecting_spost_dpy --> shared_seffects_srun__sign__in_dpy
+pipelines_sconnecting_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_sdeleting_sflow_dpy --> pipelines_sdeleting_scheck__deletable_dpy
+pipelines_sdeleting_sflow_dpy --> pipelines_sdeleting_spost_dpy
+pipelines_sdeleting_sflow_dpy --> pipelines_sdeleting_spre_dpy
+pipelines_sdeleting_sflow_dpy --> shared_snodes_sfind__remote_dpy
+pipelines_sdeleting_sflow_dpy --> shared_snodes_sload__draft_dpy
+pipelines_sdeleting_spost_dpy --> machine_sstate_dpy
+pipelines_sdeleting_spost_dpy --> ports_serrors_dpy
+pipelines_sdeleting_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_sdownloading_sflow_dpy --> pipelines_sdownloading_scheck__folder_dpy
+pipelines_sdownloading_sflow_dpy --> pipelines_sdownloading_spost_dpy
+pipelines_sdownloading_sflow_dpy --> pipelines_sdownloading_spre_dpy
+pipelines_sdownloading_spost_dpy --> machine_sstate_dpy
+pipelines_sdownloading_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_sdrafting_sflow_dpy --> pipelines_sdrafting_sbuild__message_dpy
+pipelines_sdrafting_sflow_dpy --> pipelines_sdrafting_scheck__files_dpy
+pipelines_sdrafting_sflow_dpy --> pipelines_sdrafting_sload__files_dpy
+pipelines_sdrafting_sflow_dpy --> pipelines_sdrafting_sload__original_dpy
+pipelines_sdrafting_sflow_dpy --> pipelines_sdrafting_spick__recipients_dpy
+pipelines_sdrafting_sflow_dpy --> pipelines_sdrafting_spost_dpy
+pipelines_sdrafting_sflow_dpy --> pipelines_sdrafting_spre_dpy
+pipelines_sdrafting_sflow_dpy --> shared_snodes_scheck__recipients_dpy
+pipelines_sdrafting_spost_dpy --> machine_sstate_dpy
+pipelines_sdrafting_spost_dpy --> shared_seffects_ssave__copy_dpy
+pipelines_sdrafting_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_sfailing_sflow_dpy --> pipelines_sfailing_sbuild__failure_dpy
+pipelines_sfailing_sflow_dpy --> pipelines_sfailing_spost_dpy
+pipelines_sfailing_sflow_dpy --> pipelines_sfailing_spre_dpy
+pipelines_sfailing_spost_dpy --> machine_sstate_dpy
+pipelines_sfailing_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_sidentifying_sflow_dpy --> pipelines_sidentifying_sload__profile_dpy
+pipelines_sidentifying_sflow_dpy --> pipelines_sidentifying_smatch__owner_dpy
+pipelines_sidentifying_sflow_dpy --> pipelines_sidentifying_spost_dpy
+pipelines_sidentifying_sflow_dpy --> pipelines_sidentifying_spre_dpy
+pipelines_sidentifying_spost_dpy --> machine_sstate_dpy
+pipelines_sidentifying_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_squeueing_sflow_dpy --> pipelines_squeueing_sload__queue_dpy
+pipelines_squeueing_sflow_dpy --> pipelines_squeueing_spick__next_dpy
+pipelines_squeueing_sflow_dpy --> pipelines_squeueing_spost_dpy
+pipelines_squeueing_sflow_dpy --> pipelines_squeueing_spre_dpy
+pipelines_squeueing_spost_dpy --> machine_sstate_dpy
+pipelines_squeueing_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_sreading_sfetch__mail_dpy --> ports_sread_dpy
+pipelines_sreading_sflow_dpy --> pipelines_sreading_sfetch__mail_dpy
+pipelines_sreading_sflow_dpy --> pipelines_sreading_spost_dpy
+pipelines_sreading_sflow_dpy --> pipelines_sreading_spre_dpy
+pipelines_sreading_sflow_dpy --> pipelines_sreading_strim__body_dpy
+pipelines_sreading_spost_dpy --> machine_sstate_dpy
+pipelines_sreading_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_sreceiving_sflow_dpy --> pipelines_sreceiving_sbind__account_dpy
+pipelines_sreceiving_sflow_dpy --> pipelines_sreceiving_sload__policy_dpy
+pipelines_sreceiving_sflow_dpy --> pipelines_sreceiving_sparse__args_dpy
+pipelines_sreceiving_sflow_dpy --> pipelines_sreceiving_spick__route_dpy
+pipelines_sreceiving_sflow_dpy --> pipelines_sreceiving_spost_dpy
+pipelines_sreceiving_sflow_dpy --> pipelines_sreceiving_spre_dpy
+pipelines_sreceiving_sparse__args_dpy --> shared_snodes_scheck__alias_dpy
+pipelines_sreceiving_spost_dpy --> machine_sstate_dpy
+pipelines_sreceiving_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_sreconciling_sflow_dpy --> pipelines_sreconciling_sfind__sent_dpy
+pipelines_sreconciling_sflow_dpy --> pipelines_sreconciling_spost_dpy
+pipelines_sreconciling_sflow_dpy --> pipelines_sreconciling_spre_dpy
+pipelines_sreconciling_sflow_dpy --> shared_snodes_sdecide__outcome_dpy
+pipelines_sreconciling_sflow_dpy --> shared_snodes_sload__draft_dpy
+pipelines_sreconciling_spost_dpy --> machine_sstate_dpy
+pipelines_sreconciling_spost_dpy --> shared_seffects_ssave__outcome_dpy
+pipelines_sreconciling_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_ssending_sflow_dpy --> pipelines_ssending_spost_dpy
+pipelines_ssending_sflow_dpy --> pipelines_ssending_spre_dpy
+pipelines_ssending_sflow_dpy --> shared_snodes_sload__draft_dpy
+pipelines_ssending_spost_dpy --> machine_sstate_dpy
+pipelines_ssending_spost_dpy --> ports_serrors_dpy
+pipelines_ssending_spost_dpy --> shared_seffects_ssave__outcome_dpy
+pipelines_ssending_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_sserving__token_sflow_dpy --> pipelines_sserving__token_sload__secret_dpy
+pipelines_sserving__token_sflow_dpy --> pipelines_sserving__token_spost_dpy
+pipelines_sserving__token_sflow_dpy --> pipelines_sserving__token_spre_dpy
+pipelines_sserving__token_spost_dpy --> machine_sstate_dpy
+pipelines_sserving__token_spost_dpy --> shared_seffects_swrite__log_dpy
+pipelines_ssigning__in_sflow_dpy --> pipelines_ssigning__in_spost_dpy
+pipelines_ssigning__in_sflow_dpy --> pipelines_ssigning__in_spre_dpy
+pipelines_ssigning__in_spost_dpy --> machine_sstate_dpy
+pipelines_ssigning__in_spost_dpy --> shared_seffects_srun__sign__in_dpy
+pipelines_suploading_sflow_dpy --> pipelines_suploading_spost_dpy
+pipelines_suploading_sflow_dpy --> pipelines_suploading_spre_dpy
+pipelines_suploading_sflow_dpy --> shared_snodes_scheck__content_dpy
+pipelines_suploading_sflow_dpy --> shared_snodes_scheck__recipients_dpy
+pipelines_suploading_sflow_dpy --> shared_snodes_sload__draft_dpy
+pipelines_suploading_spost_dpy --> machine_sstate_dpy
+pipelines_suploading_spost_dpy --> shared_seffects_ssave__copy_dpy
+pipelines_sverifying_sflow_dpy --> pipelines_sverifying_spost_dpy
+pipelines_sverifying_sflow_dpy --> pipelines_sverifying_spre_dpy
+pipelines_sverifying_sflow_dpy --> shared_snodes_sdecide__outcome_dpy
+pipelines_sverifying_sflow_dpy --> shared_snodes_sfind__remote_dpy
+pipelines_sverifying_spost_dpy --> machine_sstate_dpy
+pipelines_sverifying_spost_dpy --> shared_seffects_ssave__outcome_dpy
+pipelines_sverifying_spost_dpy --> shared_seffects_swrite__log_dpy
+shared_seffects_srun__sign__in_dpy --> shared_seffects_swrite__log_dpy
+shared_seffects_ssave__copy_dpy --> machine_sstate_dpy
+shared_seffects_ssave__copy_dpy --> ports_serrors_dpy
+shared_seffects_ssave__copy_dpy --> shared_seffects_ssave__outcome_dpy
+shared_seffects_ssave__copy_dpy --> shared_seffects_swrite__log_dpy
+shared_seffects_swrite__log_dpy --> shared_snodes_sredact__text_dpy
+@enduml

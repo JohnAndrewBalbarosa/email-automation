@@ -1,0 +1,7 @@
+pattern = "dfa-dag"
+root = "src"
+
+[dfa-dag]
+terminal = ["Done"]
+parked = ["Waiting"]
+verbs = ["apply", "ask", "build", "check", "clamp", "classify", "clean", "compute", "count", "cut", "decide", "draw", "fetch", "fill", "filter", "find", "format", "group", "list", "load", "make", "match", "measure", "merge", "order", "pack", "parse", "pick", "plan", "rank", "read", "render", "resize", "resolve", "score", "select", "set", "sort", "split", "strip", "trim", "validate", "bind"]

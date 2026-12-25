@@ -1,0 +1,428 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2208 7191" width="2208" height="7191"><style>svg{background:#101418}text{font:13px system-ui,sans-serif;fill:#e9eef1;text-anchor:middle}.h{font-size:18px;font-weight:700;fill:#58c4dd;text-anchor:start}.s{font-size:11px;fill:#a3b1bb}.b{fill:#1d2932;stroke:#536573;stroke-width:1.4}.post,.gateway{stroke:#ff9f68}.pre{stroke:#83c167}.state{stroke:#f4d35e}.f{fill:#182027;stroke:#33414c}.bad .b,.b.bad{stroke:#ff6b6b;stroke-width:2.4}.e{fill:none;stroke:#8296a3;stroke-width:1.4;marker-end:url(#a)}.e.t{marker-end:none}.w{paint-order:stroke;stroke:#101418;stroke-width:4px;text-anchor:start}.r{fill:none;stroke:#ff6b6b;stroke-width:2.2;marker-end:url(#r)}.s.n,.n{text-anchor:start}.x{stroke-dasharray:3 5;opacity:.75}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#8296a3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#ff6b6b"/></marker></defs>
+<text class="h" x="20" y="40">The machine: loops only here</text>
+<rect x="12" y="54" width="1504" height="611" rx="14" fill="#f2a7c3" fill-opacity=".04" stroke="#f2a7c3" stroke-opacity=".6"/>
+<text class="s w" style="fill:#f2a7c3" x="24" y="71">Failed in any of these 16 -&gt; Failing</text>
+<path class="e" style="stroke:#f2a7c3;stroke-width:2.4" d="M1408 665V690"><title>Failed -&gt; Failing from: CheckingStatus, Claiming, Connecting, Deleting, Downloading, Drafting, Identifying, Queueing, Reading, Receiving, Reconciling, Sending, ServingToken, SigningIn, Uploading, Verifying</title></path>
+<text class="s w" style="fill:#f2a7c3" x="1417" y="681">Failed</text>
+<path class="e" d="M1856 318H1870V366H2005"><title>Answering -&gt; Done Answered, Failed</title></path>
+<path class="e" d="M1856 318H1870V318H2005"><title>Answering -&gt; Waiting StillQueued</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 205H1670V318H1683"><title>CheckingStatus -&gt; Answering Checked</title></path>
+<path class="e" stroke-dasharray="5 4" d="M807 414V405H408V413"><title>Claiming -&gt; Queueing Refused, RateFull</title></path>
+<path class="e" d="M850 431H864V431H999"><title>Claiming -&gt; Sending Claimed</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 522H535V552H1670V318H1683"><title>Connecting -&gt; Answering ConfigOnly</title></path>
+<path class="e" d="M528 513H542V513H677"><title>Connecting -&gt; Identifying SignedIn</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 366H1670V318H1683"><title>Deleting -&gt; Answering Asked, Deleted, Refused</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 157H1670V318H1683"><title>Downloading -&gt; Answering Downloaded</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 262H535V292H1670V318H1683"><title>Drafting -&gt; Answering NotUploaded, LocalOnly</title></path>
+<path class="e" d="M528 253H542V253H677"><title>Drafting -&gt; Verifying Uploaded, Unknown</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M1494 708H1670V318H1683"><title>Failing -&gt; Answering Handled, Failed</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M850 513H1670V318H1683"><title>Identifying -&gt; Answering Identified, WrongOwner</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 440H535V487H1670V318H1683"><title>Queueing -&gt; Answering Empty</title></path>
+<path class="e" d="M528 431H542V431H677"><title>Queueing -&gt; Claiming Next</title></path>
+<path class="e" d="M528 440H535V470H1308V431H1321"><title>Queueing -&gt; Reconciling NeedsCheck</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 109H1670V318H1683"><title>Reading -&gt; Answering Fetched</title></path>
+<path class="e" d="M206 318H220V205H355"><title>Receiving -&gt; CheckingStatus Status</title></path>
+<path class="e" d="M206 318H220V513H355"><title>Receiving -&gt; Connecting Account</title></path>
+<path class="e" d="M206 318H220V366H355"><title>Receiving -&gt; Deleting Delete</title></path>
+<path class="e" d="M206 318H220V157H355"><title>Receiving -&gt; Downloading Download</title></path>
+<path class="e" d="M206 318H220V253H355"><title>Receiving -&gt; Drafting Draft</title></path>
+<path class="e" d="M206 318H220V431H355"><title>Receiving -&gt; Queueing Send</title></path>
+<path class="e" d="M206 318H220V109H355"><title>Receiving -&gt; Reading Read</title></path>
+<path class="e" d="M206 318H220V626H355"><title>Receiving -&gt; ServingToken Token</title></path>
+<path class="e" d="M206 318H220V578H355"><title>Receiving -&gt; SigningIn SignIn</title></path>
+<path class="e" d="M206 318H220V318H355"><title>Receiving -&gt; Uploading Upload</title></path>
+<path class="e" stroke-dasharray="5 4" d="M1451 414V405H408V413"><title>Reconciling -&gt; Queueing Settled</title></path>
+<path class="e" stroke-dasharray="5 4" d="M1129 414V405H408V413"><title>Sending -&gt; Queueing Sent, NotSent</title></path>
+<path class="e" d="M1172 431H1186V431H1321"><title>Sending -&gt; Reconciling Unknown</title></path>
+<path class="e" d="M528 626H1985V366H2005"><title>ServingToken -&gt; Done Served</title></path>
+<path class="e" d="M528 578H542V513H677"><title>SigningIn -&gt; Identifying SignedIn</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 318H1670V318H1683"><title>Uploading -&gt; Answering NotUploaded</title></path>
+<path class="e" d="M528 318H542V253H677"><title>Uploading -&gt; Verifying Uploaded, Unknown</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M850 253H1670V318H1683"><title>Verifying -&gt; Answering Verified, NotThere</title></path>
+<text class="s w" x="1878" y="361">Answered, Failed</text>
+<text class="s w" x="1878" y="313">StillQueued</text>
+<text class="s w" style="fill:#8fd3a8" x="550" y="200">Checked</text>
+<text class="s w" x="694" y="401">Refused, RateFull</text>
+<text class="s w" x="872" y="426">Claimed</text>
+<text class="s w" style="fill:#8fd3a8" x="542" y="548">ConfigOnly</text>
+<text class="s w" x="550" y="508">SignedIn</text>
+<text class="s w" style="fill:#8fd3a8" x="550" y="361">Asked, Deleted, Refused</text>
+<text class="s w" style="fill:#8fd3a8" x="550" y="152">Downloaded</text>
+<text class="s w" style="fill:#8fd3a8" x="542" y="288">NotUploaded, LocalOnly</text>
+<text class="s w" textLength="104" lengthAdjust="spacingAndGlyphs" x="550" y="248">Uploaded, Unknown</text>
+<text class="s w" style="fill:#8fd3a8" x="1516" y="703">Handled, Failed</text>
+<text class="s w" style="fill:#8fd3a8" x="872" y="508">Identified, WrongOwner</text>
+<text class="s w" style="fill:#8fd3a8" x="542" y="483">Empty</text>
+<text class="s w" x="550" y="426">Next</text>
+<text class="s w" x="542" y="466">NeedsCheck</text>
+<text class="s w" style="fill:#8fd3a8" x="550" y="104">Fetched</text>
+<text class="s w" x="228" y="200">Status</text>
+<text class="s w" x="228" y="508">Account</text>
+<text class="s w" x="228" y="361">Delete</text>
+<text class="s w" x="228" y="152">Download</text>
+<text class="s w" x="228" y="248">Draft</text>
+<text class="s w" x="228" y="426">Send</text>
+<text class="s w" x="228" y="104">Read</text>
+<text class="s w" x="228" y="621">Token</text>
+<text class="s w" x="228" y="573">SignIn</text>
+<text class="s w" x="228" y="313">Upload</text>
+<text class="s w" x="1400" y="401">Settled</text>
+<text class="s w" x="1040" y="401">Sent, NotSent</text>
+<text class="s w" x="1194" y="426">Unknown</text>
+<text class="s w" x="550" y="621">Served</text>
+<text class="s w" x="550" y="508">SignedIn</text>
+<text class="s w" style="fill:#8fd3a8" x="550" y="313">NotUploaded</text>
+<text class="s w" textLength="104" lengthAdjust="spacingAndGlyphs" x="550" y="248">Uploaded, Unknown</text>
+<text class="s w" style="fill:#8fd3a8" x="872" y="248">Verified, NotThere</text>
+<g><title>Receiving</title><rect class="b state" x="34" y="301" width="172" height="34" rx="7"/><text x="120" y="322">Receiving</text></g>
+<g><title>Reading</title><rect class="b state" x="356" y="92" width="172" height="34" rx="7"/><text x="442" y="114">Reading</text></g>
+<g><title>Downloading</title><rect class="b state" x="356" y="140" width="172" height="34" rx="7"/><text x="442" y="162">Downloading</text></g>
+<g><title>CheckingStatus</title><rect class="b state" x="356" y="188" width="172" height="34" rx="7"/><text x="442" y="210">CheckingStatus</text></g>
+<g><title>Drafting</title><rect class="b state" x="356" y="236" width="172" height="34" rx="7"/><text x="442" y="258">Drafting</text></g>
+<g><title>Uploading</title><rect class="b state" x="356" y="301" width="172" height="34" rx="7"/><text x="442" y="322">Uploading</text></g>
+<g><title>Verifying</title><rect class="b state" x="678" y="236" width="172" height="34" rx="7"/><text x="764" y="258">Verifying</text></g>
+<g><title>Deleting</title><rect class="b state" x="356" y="349" width="172" height="34" rx="7"/><text x="442" y="370">Deleting</text></g>
+<g><title>Queueing</title><rect class="b state" x="356" y="414" width="172" height="34" rx="7"/><text x="442" y="436">Queueing</text></g>
+<g><title>Claiming</title><rect class="b state" x="678" y="414" width="172" height="34" rx="7"/><text x="764" y="436">Claiming</text></g>
+<g><title>Sending</title><rect class="b state" x="1000" y="414" width="172" height="34" rx="7"/><text x="1086" y="436">Sending</text></g>
+<g><title>Reconciling</title><rect class="b state" x="1322" y="414" width="172" height="34" rx="7"/><text x="1408" y="436">Reconciling</text></g>
+<g><title>Connecting</title><rect class="b state" x="356" y="496" width="172" height="34" rx="7"/><text x="442" y="518">Connecting</text></g>
+<g><title>SigningIn</title><rect class="b state" x="356" y="561" width="172" height="34" rx="7"/><text x="442" y="582">SigningIn</text></g>
+<g><title>Identifying</title><rect class="b state" x="678" y="496" width="172" height="34" rx="7"/><text x="764" y="518">Identifying</text></g>
+<g><title>ServingToken</title><rect class="b state" x="356" y="609" width="172" height="34" rx="7"/><text x="442" y="630">ServingToken</text></g>
+<g><title>Failing</title><rect class="b state" x="1322" y="691" width="172" height="34" rx="7"/><text x="1408" y="712">Failing</text></g>
+<g><title>Answering</title><rect class="b state" x="1684" y="301" width="172" height="34" rx="7"/><text x="1770" y="322">Answering</text></g>
+<g><title>Waiting</title><rect class="b state" x="2006" y="301" width="172" height="34" rx="7"/><text x="2092" y="322">Waiting</text></g>
+<g><title>Done</title><rect class="b state" x="2006" y="349" width="172" height="34" rx="7"/><text x="2092" y="370">Done</text></g>
+<text class="h" x="20" y="781">Answering</text>
+<path class="e" d="M192 812C224 812 224 812 255 812"><title>pre -&gt; build_reply </title></path>
+<path class="e" d="M428 812C460 812 460 812 491 812"><title>build_reply -&gt; post </title></path>
+<g><title>pipelines/answering/pre.py</title><rect class="b pre" x="20" y="795" width="172" height="34" rx="7"/><text x="106" y="816">pre</text></g>
+<g><title>pipelines/answering/build_reply.py</title><rect class="b node" x="256" y="795" width="172" height="34" rx="7"/><text x="342" y="816">build_reply</text></g>
+<g><title>pipelines/answering/post.py</title><rect class="b post" x="492" y="795" width="172" height="34" rx="7"/><text x="578" y="816">post</text></g>
+<text class="h" x="20" y="885">CheckingStatus</text>
+<path class="e" d="M192 916C224 916 224 916 255 916"><title>pre -&gt; load_state </title></path>
+<path class="e" d="M428 916C460 916 460 916 491 916"><title>load_state -&gt; build_status </title></path>
+<path class="e" d="M664 916C696 916 696 916 727 916"><title>build_status -&gt; post </title></path>
+<g><title>pipelines/checking_status/pre.py</title><rect class="b pre" x="20" y="899" width="172" height="34" rx="7"/><text x="106" y="920">pre</text></g>
+<g><title>pipelines/checking_status/load_state.py</title><rect class="b node" x="256" y="899" width="172" height="34" rx="7"/><text x="342" y="920">load_state</text></g>
+<g><title>pipelines/checking_status/build_status.py</title><rect class="b node" x="492" y="899" width="172" height="34" rx="7"/><text x="578" y="920">build_status</text></g>
+<g><title>pipelines/checking_status/post.py</title><rect class="b post" x="728" y="899" width="172" height="34" rx="7"/><text x="814" y="920">post</text></g>
+<text class="h" x="20" y="989">Claiming</text>
+<path class="e" d="M192 1068C224 1068 224 1068 255 1068"><title>pre -&gt; load_draft </title></path>
+<path class="e" d="M428 1068C460 1068 460 1020 491 1020"><title>load_draft -&gt; check_token </title></path>
+<path class="e" d="M428 1068C460 1068 460 1068 491 1068"><title>load_draft -&gt; check_content </title></path>
+<path class="e" d="M428 1068C460 1068 460 1116 491 1116"><title>load_draft -&gt; find_remote </title></path>
+<path class="e" d="M664 1020C696 1020 696 1068 727 1068"><title>check_token -&gt; post </title></path>
+<path class="e" d="M664 1068C696 1068 696 1068 727 1068"><title>check_content -&gt; post </title></path>
+<path class="e" d="M664 1116C696 1116 696 1068 727 1068"><title>find_remote -&gt; post </title></path>
+<g><title>pipelines/claiming/pre.py</title><rect class="b pre" x="20" y="1051" width="172" height="34" rx="7"/><text x="106" y="1072">pre</text></g>
+<g><title>shared/nodes/load_draft.py</title><rect class="b shared-node" x="256" y="1051" width="172" height="34" rx="7"/><text x="342" y="1072">load_draft</text></g>
+<g><title>pipelines/claiming/check_token.py</title><rect class="b node" x="492" y="1003" width="172" height="34" rx="7"/><text x="578" y="1024">check_token</text></g>
+<g><title>shared/nodes/check_content.py</title><rect class="b shared-node" x="492" y="1051" width="172" height="34" rx="7"/><text x="578" y="1072">check_content</text></g>
+<g><title>shared/nodes/find_remote.py</title><rect class="b shared-node" x="492" y="1099" width="172" height="34" rx="7"/><text x="578" y="1120">find_remote</text></g>
+<g><title>pipelines/claiming/post.py</title><rect class="b post" x="728" y="1051" width="172" height="34" rx="7"/><text x="814" y="1072">post</text></g>
+<text class="h" x="20" y="1189">Connecting</text>
+<path class="e" d="M192 1220C224 1220 224 1220 255 1220"><title>pre -&gt; load_client </title></path>
+<path class="e" d="M428 1220C460 1220 460 1220 491 1220"><title>load_client -&gt; build_config </title></path>
+<path class="e" d="M664 1220C696 1220 696 1220 727 1220"><title>build_config -&gt; post </title></path>
+<g><title>pipelines/connecting/pre.py</title><rect class="b pre" x="20" y="1203" width="172" height="34" rx="7"/><text x="106" y="1224">pre</text></g>
+<g><title>pipelines/connecting/load_client.py</title><rect class="b node" x="256" y="1203" width="172" height="34" rx="7"/><text x="342" y="1224">load_client</text></g>
+<g><title>pipelines/connecting/build_config.py</title><rect class="b node" x="492" y="1203" width="172" height="34" rx="7"/><text x="578" y="1224">build_config</text></g>
+<g><title>pipelines/connecting/post.py</title><rect class="b post" x="728" y="1203" width="172" height="34" rx="7"/><text x="814" y="1224">post</text></g>
+<text class="h" x="20" y="1293">Deleting</text>
+<path class="e" d="M192 1324C224 1324 224 1324 255 1324"><title>pre -&gt; load_draft </title></path>
+<path class="e" d="M428 1324C460 1324 460 1324 491 1324"><title>load_draft -&gt; find_remote </title></path>
+<path class="e" d="M664 1324C696 1324 696 1324 727 1324"><title>find_remote -&gt; check_deletable </title></path>
+<path class="e" d="M900 1324C932 1324 932 1324 963 1324"><title>check_deletable -&gt; post </title></path>
+<g><title>pipelines/deleting/pre.py</title><rect class="b pre" x="20" y="1307" width="172" height="34" rx="7"/><text x="106" y="1328">pre</text></g>
+<g><title>shared/nodes/load_draft.py</title><rect class="b shared-node" x="256" y="1307" width="172" height="34" rx="7"/><text x="342" y="1328">load_draft</text></g>
+<g><title>shared/nodes/find_remote.py</title><rect class="b shared-node" x="492" y="1307" width="172" height="34" rx="7"/><text x="578" y="1328">find_remote</text></g>
+<g><title>pipelines/deleting/check_deletable.py</title><rect class="b node" x="728" y="1307" width="172" height="34" rx="7"/><text x="814" y="1328">check_deletable</text></g>
+<g><title>pipelines/deleting/post.py</title><rect class="b post" x="964" y="1307" width="172" height="34" rx="7"/><text x="1050" y="1328">post</text></g>
+<text class="h" x="20" y="1397">Downloading</text>
+<path class="e" d="M192 1428C224 1428 224 1428 255 1428"><title>pre -&gt; check_folder </title></path>
+<path class="e" d="M428 1428C460 1428 460 1428 491 1428"><title>check_folder -&gt; post </title></path>
+<g><title>pipelines/downloading/pre.py</title><rect class="b pre" x="20" y="1411" width="172" height="34" rx="7"/><text x="106" y="1432">pre</text></g>
+<g><title>pipelines/downloading/check_folder.py</title><rect class="b node" x="256" y="1411" width="172" height="34" rx="7"/><text x="342" y="1432">check_folder</text></g>
+<g><title>pipelines/downloading/post.py</title><rect class="b post" x="492" y="1411" width="172" height="34" rx="7"/><text x="578" y="1432">post</text></g>
+<text class="h" x="20" y="1501">Drafting</text>
+<path class="e" d="M192 1556C224 1556 224 1580 255 1580"><title>pre -&gt; load_files </title></path>
+<path class="e" d="M192 1556C224 1556 224 1532 255 1532"><title>pre -&gt; load_original </title></path>
+<path class="e" d="M428 1580C460 1580 460 1580 491 1580"><title>load_files -&gt; check_files </title></path>
+<path class="e" d="M428 1532C460 1532 460 1532 491 1532"><title>load_original -&gt; pick_recipients </title></path>
+<path class="e" d="M664 1532C696 1532 696 1556 727 1556"><title>pick_recipients -&gt; check_recipients </title></path>
+<path class="e" d="M900 1556C932 1556 932 1556 963 1556"><title>check_recipients -&gt; build_message </title></path>
+<path class="e" d="M1136 1556C1168 1556 1168 1556 1199 1556"><title>build_message -&gt; post </title></path>
+<path class="e" d="M664 1587H673V1629H946V1563H963"><title>check_files -&gt; build_message </title></path>
+<g><title>pipelines/drafting/pre.py</title><rect class="b pre" x="20" y="1539" width="172" height="34" rx="7"/><text x="106" y="1560">pre</text></g>
+<g><title>pipelines/drafting/load_original.py</title><rect class="b node" x="256" y="1515" width="172" height="34" rx="7"/><text x="342" y="1536">load_original</text></g>
+<g><title>pipelines/drafting/load_files.py</title><rect class="b node" x="256" y="1563" width="172" height="34" rx="7"/><text x="342" y="1584">load_files</text></g>
+<g><title>pipelines/drafting/pick_recipients.py</title><rect class="b node" x="492" y="1515" width="172" height="34" rx="7"/><text x="578" y="1536">pick_recipients</text></g>
+<g><title>pipelines/drafting/check_files.py</title><rect class="b node" x="492" y="1563" width="172" height="34" rx="7"/><text x="578" y="1584">check_files</text></g>
+<g><title>shared/nodes/check_recipients.py</title><rect class="b shared-node" x="728" y="1539" width="172" height="34" rx="7"/><text x="814" y="1560">check_recipients</text></g>
+<g><title>pipelines/drafting/build_message.py</title><rect class="b node" x="964" y="1539" width="172" height="34" rx="7"/><text x="1050" y="1560">build_message</text></g>
+<g><title>pipelines/drafting/post.py</title><rect class="b post" x="1200" y="1539" width="172" height="34" rx="7"/><text x="1286" y="1560">post</text></g>
+<text class="h" x="20" y="1671">Failing</text>
+<path class="e" d="M192 1702C224 1702 224 1702 255 1702"><title>pre -&gt; build_failure </title></path>
+<path class="e" d="M428 1702C460 1702 460 1702 491 1702"><title>build_failure -&gt; post </title></path>
+<g><title>pipelines/failing/pre.py</title><rect class="b pre" x="20" y="1685" width="172" height="34" rx="7"/><text x="106" y="1706">pre</text></g>
+<g><title>pipelines/failing/build_failure.py</title><rect class="b node" x="256" y="1685" width="172" height="34" rx="7"/><text x="342" y="1706">build_failure</text></g>
+<g><title>pipelines/failing/post.py</title><rect class="b post" x="492" y="1685" width="172" height="34" rx="7"/><text x="578" y="1706">post</text></g>
+<text class="h" x="20" y="1775">Identifying</text>
+<path class="e" d="M192 1806C224 1806 224 1806 255 1806"><title>pre -&gt; load_profile </title></path>
+<path class="e" d="M428 1806C460 1806 460 1806 491 1806"><title>load_profile -&gt; match_owner </title></path>
+<path class="e" d="M664 1806C696 1806 696 1806 727 1806"><title>match_owner -&gt; post </title></path>
+<g><title>pipelines/identifying/pre.py</title><rect class="b pre" x="20" y="1789" width="172" height="34" rx="7"/><text x="106" y="1810">pre</text></g>
+<g><title>pipelines/identifying/load_profile.py</title><rect class="b node" x="256" y="1789" width="172" height="34" rx="7"/><text x="342" y="1810">load_profile</text></g>
+<g><title>pipelines/identifying/match_owner.py</title><rect class="b node" x="492" y="1789" width="172" height="34" rx="7"/><text x="578" y="1810">match_owner</text></g>
+<g><title>pipelines/identifying/post.py</title><rect class="b post" x="728" y="1789" width="172" height="34" rx="7"/><text x="814" y="1810">post</text></g>
+<text class="h" x="20" y="1879">Queueing</text>
+<path class="e" d="M192 1910C224 1910 224 1910 255 1910"><title>pre -&gt; load_queue </title></path>
+<path class="e" d="M428 1910C460 1910 460 1910 491 1910"><title>load_queue -&gt; pick_next </title></path>
+<path class="e" d="M664 1910C696 1910 696 1910 727 1910"><title>pick_next -&gt; post </title></path>
+<g><title>pipelines/queueing/pre.py</title><rect class="b pre" x="20" y="1893" width="172" height="34" rx="7"/><text x="106" y="1914">pre</text></g>
+<g><title>pipelines/queueing/load_queue.py</title><rect class="b node" x="256" y="1893" width="172" height="34" rx="7"/><text x="342" y="1914">load_queue</text></g>
+<g><title>pipelines/queueing/pick_next.py</title><rect class="b node" x="492" y="1893" width="172" height="34" rx="7"/><text x="578" y="1914">pick_next</text></g>
+<g><title>pipelines/queueing/post.py</title><rect class="b post" x="728" y="1893" width="172" height="34" rx="7"/><text x="814" y="1914">post</text></g>
+<text class="h" x="20" y="1983">Reading</text>
+<path class="e" d="M192 2014C224 2014 224 2014 255 2014"><title>pre -&gt; fetch_mail </title></path>
+<path class="e" d="M428 2014C460 2014 460 2014 491 2014"><title>fetch_mail -&gt; trim_body </title></path>
+<path class="e" d="M664 2014C696 2014 696 2014 727 2014"><title>trim_body -&gt; post </title></path>
+<g><title>pipelines/reading/pre.py</title><rect class="b pre" x="20" y="1997" width="172" height="34" rx="7"/><text x="106" y="2018">pre</text></g>
+<g><title>pipelines/reading/fetch_mail.py</title><rect class="b node" x="256" y="1997" width="172" height="34" rx="7"/><text x="342" y="2018">fetch_mail</text></g>
+<g><title>pipelines/reading/trim_body.py</title><rect class="b node" x="492" y="1997" width="172" height="34" rx="7"/><text x="578" y="2018">trim_body</text></g>
+<g><title>pipelines/reading/post.py</title><rect class="b post" x="728" y="1997" width="172" height="34" rx="7"/><text x="814" y="2018">post</text></g>
+<text class="h" x="20" y="2087">Receiving</text>
+<path class="e" d="M192 2142C224 2142 224 2166 255 2166"><title>pre -&gt; load_policy </title></path>
+<path class="e" d="M192 2142C224 2142 224 2118 255 2118"><title>pre -&gt; parse_args </title></path>
+<path class="e" d="M428 2118C460 2118 460 2142 491 2142"><title>parse_args -&gt; bind_account </title></path>
+<path class="e" d="M664 2142C696 2142 696 2142 727 2142"><title>bind_account -&gt; pick_route </title></path>
+<path class="e" d="M900 2142C932 2142 932 2142 963 2142"><title>pick_route -&gt; post </title></path>
+<path class="e" d="M428 2173H437V2215H710V2149H727"><title>load_policy -&gt; pick_route </title></path>
+<g><title>pipelines/receiving/pre.py</title><rect class="b pre" x="20" y="2125" width="172" height="34" rx="7"/><text x="106" y="2146">pre</text></g>
+<g><title>pipelines/receiving/parse_args.py</title><rect class="b node" x="256" y="2101" width="172" height="34" rx="7"/><text x="342" y="2122">parse_args</text></g>
+<g><title>pipelines/receiving/load_policy.py</title><rect class="b node" x="256" y="2149" width="172" height="34" rx="7"/><text x="342" y="2170">load_policy</text></g>
+<g><title>pipelines/receiving/bind_account.py</title><rect class="b node" x="492" y="2125" width="172" height="34" rx="7"/><text x="578" y="2146">bind_account</text></g>
+<g><title>pipelines/receiving/pick_route.py</title><rect class="b node" x="728" y="2125" width="172" height="34" rx="7"/><text x="814" y="2146">pick_route</text></g>
+<g><title>pipelines/receiving/post.py</title><rect class="b post" x="964" y="2125" width="172" height="34" rx="7"/><text x="1050" y="2146">post</text></g>
+<text class="h" x="20" y="2257">Reconciling</text>
+<path class="e" d="M192 2288C224 2288 224 2288 255 2288"><title>pre -&gt; load_draft </title></path>
+<path class="e" d="M428 2288C460 2288 460 2288 491 2288"><title>load_draft -&gt; find_sent </title></path>
+<path class="e" d="M664 2288C696 2288 696 2288 727 2288"><title>find_sent -&gt; decide_outcome </title></path>
+<path class="e" d="M900 2288C932 2288 932 2288 963 2288"><title>decide_outcome -&gt; post </title></path>
+<path class="e" d="M192 2295H201V2337H474V2295H491"><title>pre -&gt; find_sent </title></path>
+<g><title>pipelines/reconciling/pre.py</title><rect class="b pre" x="20" y="2271" width="172" height="34" rx="7"/><text x="106" y="2292">pre</text></g>
+<g><title>shared/nodes/load_draft.py</title><rect class="b shared-node" x="256" y="2271" width="172" height="34" rx="7"/><text x="342" y="2292">load_draft</text></g>
+<g><title>pipelines/reconciling/find_sent.py</title><rect class="b node" x="492" y="2271" width="172" height="34" rx="7"/><text x="578" y="2292">find_sent</text></g>
+<g><title>shared/nodes/decide_outcome.py</title><rect class="b shared-node" x="728" y="2271" width="172" height="34" rx="7"/><text x="814" y="2292">decide_outcome</text></g>
+<g><title>pipelines/reconciling/post.py</title><rect class="b post" x="964" y="2271" width="172" height="34" rx="7"/><text x="1050" y="2292">post</text></g>
+<text class="h" x="20" y="2379">Sending</text>
+<path class="e" d="M192 2410C224 2410 224 2410 255 2410"><title>pre -&gt; load_draft </title></path>
+<path class="e" d="M428 2410C460 2410 460 2410 491 2410"><title>load_draft -&gt; post </title></path>
+<g><title>pipelines/sending/pre.py</title><rect class="b pre" x="20" y="2393" width="172" height="34" rx="7"/><text x="106" y="2414">pre</text></g>
+<g><title>shared/nodes/load_draft.py</title><rect class="b shared-node" x="256" y="2393" width="172" height="34" rx="7"/><text x="342" y="2414">load_draft</text></g>
+<g><title>pipelines/sending/post.py</title><rect class="b post" x="492" y="2393" width="172" height="34" rx="7"/><text x="578" y="2414">post</text></g>
+<text class="h" x="20" y="2483">ServingToken</text>
+<path class="e" d="M192 2514C224 2514 224 2514 255 2514"><title>pre -&gt; load_secret </title></path>
+<path class="e" d="M428 2514C460 2514 460 2514 491 2514"><title>load_secret -&gt; post </title></path>
+<g><title>pipelines/serving_token/pre.py</title><rect class="b pre" x="20" y="2497" width="172" height="34" rx="7"/><text x="106" y="2518">pre</text></g>
+<g><title>pipelines/serving_token/load_secret.py</title><rect class="b node" x="256" y="2497" width="172" height="34" rx="7"/><text x="342" y="2518">load_secret</text></g>
+<g><title>pipelines/serving_token/post.py</title><rect class="b post" x="492" y="2497" width="172" height="34" rx="7"/><text x="578" y="2518">post</text></g>
+<text class="h" x="20" y="2587">SigningIn</text>
+<path class="e" d="M192 2618C224 2618 224 2618 255 2618"><title>pre -&gt; post </title></path>
+<g><title>pipelines/signing_in/pre.py</title><rect class="b pre" x="20" y="2601" width="172" height="34" rx="7"/><text x="106" y="2622">pre</text></g>
+<g><title>pipelines/signing_in/post.py</title><rect class="b post" x="256" y="2601" width="172" height="34" rx="7"/><text x="342" y="2622">post</text></g>
+<text class="h" x="20" y="2691">Uploading</text>
+<path class="e" d="M192 2746C224 2746 224 2746 255 2746"><title>pre -&gt; load_draft </title></path>
+<path class="e" d="M428 2746C460 2746 460 2722 491 2722"><title>load_draft -&gt; check_content </title></path>
+<path class="e" d="M428 2746C460 2746 460 2770 491 2770"><title>load_draft -&gt; check_recipients </title></path>
+<path class="e" d="M664 2722C696 2722 696 2746 727 2746"><title>check_content -&gt; post </title></path>
+<path class="e" d="M664 2770C696 2770 696 2746 727 2746"><title>check_recipients -&gt; post </title></path>
+<g><title>pipelines/uploading/pre.py</title><rect class="b pre" x="20" y="2729" width="172" height="34" rx="7"/><text x="106" y="2750">pre</text></g>
+<g><title>shared/nodes/load_draft.py</title><rect class="b shared-node" x="256" y="2729" width="172" height="34" rx="7"/><text x="342" y="2750">load_draft</text></g>
+<g><title>shared/nodes/check_content.py</title><rect class="b shared-node" x="492" y="2705" width="172" height="34" rx="7"/><text x="578" y="2726">check_content</text></g>
+<g><title>shared/nodes/check_recipients.py</title><rect class="b shared-node" x="492" y="2753" width="172" height="34" rx="7"/><text x="578" y="2774">check_recipients</text></g>
+<g><title>pipelines/uploading/post.py</title><rect class="b post" x="728" y="2729" width="172" height="34" rx="7"/><text x="814" y="2750">post</text></g>
+<text class="h" x="20" y="2843">Verifying</text>
+<path class="e" d="M192 2874C224 2874 224 2874 255 2874"><title>pre -&gt; find_remote </title></path>
+<path class="e" d="M428 2874C460 2874 460 2874 491 2874"><title>find_remote -&gt; decide_outcome </title></path>
+<path class="e" d="M664 2874C696 2874 696 2874 727 2874"><title>decide_outcome -&gt; post </title></path>
+<g><title>pipelines/verifying/pre.py</title><rect class="b pre" x="20" y="2857" width="172" height="34" rx="7"/><text x="106" y="2878">pre</text></g>
+<g><title>shared/nodes/find_remote.py</title><rect class="b shared-node" x="256" y="2857" width="172" height="34" rx="7"/><text x="342" y="2878">find_remote</text></g>
+<g><title>shared/nodes/decide_outcome.py</title><rect class="b shared-node" x="492" y="2857" width="172" height="34" rx="7"/><text x="578" y="2878">decide_outcome</text></g>
+<g><title>pipelines/verifying/post.py</title><rect class="b post" x="728" y="2857" width="172" height="34" rx="7"/><text x="814" y="2878">post</text></g>
+<text class="h" x="20" y="2967">Files</text><text class="s n" x="75" y="2967">Red breaks a rule, point at it to see why. Arrows into folders made to be shared are left out.</text>
+<path class="e" d="M250 3007C300 3007 300 3007 349 3007"><title>. -&gt; adapters/accounts</title></path>
+<path class="e" d="M250 3007C300 3007 300 3151 349 3151"><title>. -&gt; adapters/console</title></path>
+<path class="e" d="M250 3007C300 3007 300 3239 349 3239"><title>. -&gt; adapters/credentials</title></path>
+<path class="e" d="M250 3007C300 3007 300 3439 349 3439"><title>. -&gt; adapters/providers</title></path>
+<path class="e" d="M250 3007C300 3007 300 3695 349 3695"><title>. -&gt; adapters/storage</title></path>
+<path class="e" d="M250 3095C300 3095 300 3867 349 3867"><title>machine -&gt; pipelines/answering</title></path>
+<path class="e" d="M250 3095C300 3095 300 4039 349 4039"><title>machine -&gt; pipelines/checking_status</title></path>
+<path class="e" d="M250 3095C300 3095 300 4239 349 4239"><title>machine -&gt; pipelines/claiming</title></path>
+<path class="e" d="M250 3095C300 3095 300 4411 349 4411"><title>machine -&gt; pipelines/connecting</title></path>
+<path class="e" d="M250 3095C300 3095 300 4611 349 4611"><title>machine -&gt; pipelines/deleting</title></path>
+<path class="e" d="M250 3095C300 3095 300 4783 349 4783"><title>machine -&gt; pipelines/downloading</title></path>
+<path class="e" d="M250 3095C300 3095 300 4955 349 4955"><title>machine -&gt; pipelines/drafting</title></path>
+<path class="e" d="M250 3095C300 3095 300 5239 349 5239"><title>machine -&gt; pipelines/failing</title></path>
+<path class="e" d="M250 3095C300 3095 300 5411 349 5411"><title>machine -&gt; pipelines/identifying</title></path>
+<path class="e" d="M250 3095C300 3095 300 5611 349 5611"><title>machine -&gt; pipelines/queueing</title></path>
+<path class="e" d="M250 3095C300 3095 300 5811 349 5811"><title>machine -&gt; pipelines/reading</title></path>
+<path class="e" d="M250 3095C300 3095 300 6011 349 6011"><title>machine -&gt; pipelines/receiving</title></path>
+<path class="e" d="M250 3095C300 3095 300 6267 349 6267"><title>machine -&gt; pipelines/reconciling</title></path>
+<path class="e" d="M250 3095C300 3095 300 6439 349 6439"><title>machine -&gt; pipelines/sending</title></path>
+<path class="e" d="M250 3095C300 3095 300 6583 349 6583"><title>machine -&gt; pipelines/serving_token</title></path>
+<path class="e" d="M250 3095C300 3095 300 6755 349 6755"><title>machine -&gt; pipelines/signing_in</title></path>
+<path class="e" d="M250 3095C300 3095 300 6899 349 6899"><title>machine -&gt; pipelines/uploading</title></path>
+<path class="e" d="M250 3095C300 3095 300 7043 349 7043"><title>machine -&gt; pipelines/verifying</title></path>
+<rect class="b f" x="20" y="2991" width="230" height="66" rx="10"/><text class="n" x="30" y="3011">top level/</text>
+<g><title>main.py</title><rect class="b " x="28" y="3021" width="214" height="24" rx="7"/><text x="135" y="3038">main.py</text></g>
+<rect class="b f" x="20" y="3079" width="230" height="150" rx="10"/><text class="n" x="30" y="3099">machine/</text>
+<g><title>machine/gate.py</title><rect class="b " x="28" y="3109" width="214" height="24" rx="7"/><text x="135" y="3126">gate.py</text></g>
+<g><title>machine/job.py</title><rect class="b " x="28" y="3137" width="214" height="24" rx="7"/><text x="135" y="3154">job.py</text></g>
+<g><title>machine/pipelines.py</title><rect class="b " x="28" y="3165" width="214" height="24" rx="7"/><text x="135" y="3182">pipelines.py</text></g>
+<g><title>machine/state.py</title><rect class="b " x="28" y="3193" width="214" height="24" rx="7"/><text x="135" y="3210">state.py</text></g>
+<rect class="b f" x="20" y="3251" width="230" height="150" rx="10"/><text class="n" x="30" y="3271">ports/</text>
+<g><title>ports/errors.py</title><rect class="b " x="28" y="3281" width="214" height="24" rx="7"/><text x="135" y="3298">errors.py</text></g>
+<g><title>ports/ports.py</title><rect class="b " x="28" y="3309" width="214" height="24" rx="7"/><text x="135" y="3326">ports.py</text></g>
+<g><title>ports/read.py</title><rect class="b " x="28" y="3337" width="214" height="24" rx="7"/><text x="135" y="3354">read.py</text></g>
+<g><title>ports/write.py</title><rect class="b " x="28" y="3365" width="214" height="24" rx="7"/><text x="135" y="3382">write.py</text></g>
+<rect class="b f" x="20" y="3423" width="230" height="150" rx="10"/><text class="n" x="30" y="3443">shared/effects/</text>
+<g><title>shared/effects/run_sign_in.py</title><rect class="b " x="28" y="3453" width="214" height="24" rx="7"/><text x="135" y="3470">run_sign_in.py</text></g>
+<g><title>shared/effects/save_copy.py</title><rect class="b " x="28" y="3481" width="214" height="24" rx="7"/><text x="135" y="3498">save_copy.py</text></g>
+<g><title>shared/effects/save_outcome.py</title><rect class="b " x="28" y="3509" width="214" height="24" rx="7"/><text x="135" y="3526">save_outcome.py</text></g>
+<g><title>shared/effects/write_log.py</title><rect class="b " x="28" y="3537" width="214" height="24" rx="7"/><text x="135" y="3554">write_log.py</text></g>
+<rect class="b f" x="20" y="3595" width="230" height="262" rx="10"/><text class="n" x="30" y="3615">shared/nodes/</text>
+<g><title>shared/nodes/check_alias.py</title><rect class="b " x="28" y="3625" width="214" height="24" rx="7"/><text x="135" y="3642">check_alias.py</text></g>
+<g><title>shared/nodes/check_content.py</title><rect class="b " x="28" y="3653" width="214" height="24" rx="7"/><text x="135" y="3670">check_content.py</text></g>
+<g><title>shared/nodes/check_recipients.py</title><rect class="b " x="28" y="3681" width="214" height="24" rx="7"/><text x="135" y="3698">check_recipients.py</text></g>
+<g><title>shared/nodes/decide_outcome.py</title><rect class="b " x="28" y="3709" width="214" height="24" rx="7"/><text x="135" y="3726">decide_outcome.py</text></g>
+<g><title>shared/nodes/find_remote.py</title><rect class="b " x="28" y="3737" width="214" height="24" rx="7"/><text x="135" y="3754">find_remote.py</text></g>
+<g><title>shared/nodes/find_tool.py</title><rect class="b " x="28" y="3765" width="214" height="24" rx="7"/><text x="135" y="3782">find_tool.py</text></g>
+<g><title>shared/nodes/load_draft.py</title><rect class="b " x="28" y="3793" width="214" height="24" rx="7"/><text x="135" y="3810">load_draft.py</text></g>
+<g><title>shared/nodes/redact_text.py</title><rect class="b " x="28" y="3821" width="214" height="24" rx="7"/><text x="135" y="3838">redact_text.py</text></g>
+<rect class="b f" x="350" y="2991" width="230" height="122" rx="10"/><text class="n" x="360" y="3011">adapters/accounts/</text>
+<g><title>adapters/accounts/browser.py</title><rect class="b " x="358" y="3021" width="214" height="24" rx="7"/><text x="465" y="3038">browser.py</text></g>
+<g><title>adapters/accounts/ortie.py</title><rect class="b " x="358" y="3049" width="214" height="24" rx="7"/><text x="465" y="3066">ortie.py</text></g>
+<g><title>adapters/accounts/toml_config.py</title><rect class="b " x="358" y="3077" width="214" height="24" rx="7"/><text x="465" y="3094">toml_config.py</text></g>
+<rect class="b f" x="350" y="3135" width="230" height="66" rx="10"/><text class="n" x="360" y="3155">adapters/console/</text>
+<g><title>adapters/console/terminal.py</title><rect class="b " x="358" y="3165" width="214" height="24" rx="7"/><text x="465" y="3182">terminal.py</text></g>
+<rect class="b f" x="350" y="3223" width="230" height="178" rx="10"/><text class="n" x="360" y="3243">adapters/credentials/</text>
+<g><title>adapters/credentials/base.py</title><rect class="b " x="358" y="3253" width="214" height="24" rx="7"/><text x="465" y="3270">base.py</text></g>
+<g><title>adapters/credentials/private_file.py</title><rect class="b " x="358" y="3281" width="214" height="24" rx="7"/><text x="465" y="3298">private_file.py</text></g>
+<g><title>adapters/credentials/registry.py</title><rect class="b " x="358" y="3309" width="214" height="24" rx="7"/><text x="465" y="3326">registry.py</text></g>
+<g><title>adapters/credentials/secret_tool.py</title><rect class="b " x="358" y="3337" width="214" height="24" rx="7"/><text x="465" y="3354">secret_tool.py</text></g>
+<g><title>adapters/credentials/windows.py</title><rect class="b " x="358" y="3365" width="214" height="24" rx="7"/><text x="465" y="3382">windows.py</text></g>
+<rect class="b f" x="350" y="3423" width="230" height="234" rx="10"/><text class="n" x="360" y="3443">adapters/providers/</text>
+<g><title>adapters/providers/base.py</title><rect class="b " x="358" y="3453" width="214" height="24" rx="7"/><text x="465" y="3470">base.py</text></g>
+<g><title>adapters/providers/gmail.py</title><rect class="b " x="358" y="3481" width="214" height="24" rx="7"/><text x="465" y="3498">gmail.py</text></g>
+<g><title>adapters/providers/himalaya.py</title><rect class="b " x="358" y="3509" width="214" height="24" rx="7"/><text x="465" y="3526">himalaya.py</text></g>
+<g><title>adapters/providers/outlook.py</title><rect class="b " x="358" y="3537" width="214" height="24" rx="7"/><text x="465" y="3554">outlook.py</text></g>
+<g><title>adapters/providers/outlook_graph.py</title><rect class="b " x="358" y="3565" width="214" height="24" rx="7"/><text x="465" y="3582">outlook_graph.py</text></g>
+<g><title>adapters/providers/outlook_imap.py</title><rect class="b " x="358" y="3593" width="214" height="24" rx="7"/><text x="465" y="3610">outlook_imap.py</text></g>
+<g><title>adapters/providers/registry.py</title><rect class="b " x="358" y="3621" width="214" height="24" rx="7"/><text x="465" y="3638">registry.py</text></g>
+<rect class="b f" x="350" y="3679" width="230" height="150" rx="10"/><text class="n" x="360" y="3699">adapters/storage/</text>
+<g><title>adapters/storage/disk.py</title><rect class="b " x="358" y="3709" width="214" height="24" rx="7"/><text x="465" y="3726">disk.py</text></g>
+<g><title>adapters/storage/event_log.py</title><rect class="b " x="358" y="3737" width="214" height="24" rx="7"/><text x="465" y="3754">event_log.py</text></g>
+<g><title>adapters/storage/mail_store.py</title><rect class="b " x="358" y="3765" width="214" height="24" rx="7"/><text x="465" y="3782">mail_store.py</text></g>
+<g><title>adapters/storage/sqlite.py</title><rect class="b " x="358" y="3793" width="214" height="24" rx="7"/><text x="465" y="3810">sqlite.py</text></g>
+<rect class="b f" x="350" y="3851" width="230" height="150" rx="10"/><text class="n" x="360" y="3871">pipelines/answering/</text>
+<g><title>pipelines/answering/build_reply.py</title><rect class="b " x="358" y="3881" width="214" height="24" rx="7"/><text x="465" y="3898">build_reply.py</text></g>
+<g><title>pipelines/answering/flow.py</title><rect class="b " x="358" y="3909" width="214" height="24" rx="7"/><text x="465" y="3926">flow.py</text></g>
+<g><title>pipelines/answering/post.py</title><rect class="b " x="358" y="3937" width="214" height="24" rx="7"/><text x="465" y="3954">post.py</text></g>
+<g><title>pipelines/answering/pre.py</title><rect class="b " x="358" y="3965" width="214" height="24" rx="7"/><text x="465" y="3982">pre.py</text></g>
+<rect class="b f" x="350" y="4023" width="230" height="178" rx="10"/><text class="n" x="360" y="4043">pipelines/checking_status/</text>
+<g><title>pipelines/checking_status/build_status.py</title><rect class="b " x="358" y="4053" width="214" height="24" rx="7"/><text x="465" y="4070">build_status.py</text></g>
+<g><title>pipelines/checking_status/flow.py</title><rect class="b " x="358" y="4081" width="214" height="24" rx="7"/><text x="465" y="4098">flow.py</text></g>
+<g><title>pipelines/checking_status/load_state.py</title><rect class="b " x="358" y="4109" width="214" height="24" rx="7"/><text x="465" y="4126">load_state.py</text></g>
+<g><title>pipelines/checking_status/post.py</title><rect class="b " x="358" y="4137" width="214" height="24" rx="7"/><text x="465" y="4154">post.py</text></g>
+<g><title>pipelines/checking_status/pre.py</title><rect class="b " x="358" y="4165" width="214" height="24" rx="7"/><text x="465" y="4182">pre.py</text></g>
+<rect class="b f" x="350" y="4223" width="230" height="150" rx="10"/><text class="n" x="360" y="4243">pipelines/claiming/</text>
+<g><title>pipelines/claiming/check_token.py</title><rect class="b " x="358" y="4253" width="214" height="24" rx="7"/><text x="465" y="4270">check_token.py</text></g>
+<g><title>pipelines/claiming/flow.py</title><rect class="b " x="358" y="4281" width="214" height="24" rx="7"/><text x="465" y="4298">flow.py</text></g>
+<g><title>pipelines/claiming/post.py</title><rect class="b " x="358" y="4309" width="214" height="24" rx="7"/><text x="465" y="4326">post.py</text></g>
+<g><title>pipelines/claiming/pre.py</title><rect class="b " x="358" y="4337" width="214" height="24" rx="7"/><text x="465" y="4354">pre.py</text></g>
+<rect class="b f" x="350" y="4395" width="230" height="178" rx="10"/><text class="n" x="360" y="4415">pipelines/connecting/</text>
+<g><title>pipelines/connecting/build_config.py</title><rect class="b " x="358" y="4425" width="214" height="24" rx="7"/><text x="465" y="4442">build_config.py</text></g>
+<g><title>pipelines/connecting/flow.py</title><rect class="b " x="358" y="4453" width="214" height="24" rx="7"/><text x="465" y="4470">flow.py</text></g>
+<g><title>pipelines/connecting/load_client.py</title><rect class="b " x="358" y="4481" width="214" height="24" rx="7"/><text x="465" y="4498">load_client.py</text></g>
+<g><title>pipelines/connecting/post.py</title><rect class="b " x="358" y="4509" width="214" height="24" rx="7"/><text x="465" y="4526">post.py</text></g>
+<g><title>pipelines/connecting/pre.py</title><rect class="b " x="358" y="4537" width="214" height="24" rx="7"/><text x="465" y="4554">pre.py</text></g>
+<rect class="b f" x="350" y="4595" width="230" height="150" rx="10"/><text class="n" x="360" y="4615">pipelines/deleting/</text>
+<g><title>pipelines/deleting/check_deletable.py</title><rect class="b " x="358" y="4625" width="214" height="24" rx="7"/><text x="465" y="4642">check_deletable.py</text></g>
+<g><title>pipelines/deleting/flow.py</title><rect class="b " x="358" y="4653" width="214" height="24" rx="7"/><text x="465" y="4670">flow.py</text></g>
+<g><title>pipelines/deleting/post.py</title><rect class="b " x="358" y="4681" width="214" height="24" rx="7"/><text x="465" y="4698">post.py</text></g>
+<g><title>pipelines/deleting/pre.py</title><rect class="b " x="358" y="4709" width="214" height="24" rx="7"/><text x="465" y="4726">pre.py</text></g>
+<rect class="b f" x="350" y="4767" width="230" height="150" rx="10"/><text class="n" x="360" y="4787">pipelines/downloading/</text>
+<g><title>pipelines/downloading/check_folder.py</title><rect class="b " x="358" y="4797" width="214" height="24" rx="7"/><text x="465" y="4814">check_folder.py</text></g>
+<g><title>pipelines/downloading/flow.py</title><rect class="b " x="358" y="4825" width="214" height="24" rx="7"/><text x="465" y="4842">flow.py</text></g>
+<g><title>pipelines/downloading/post.py</title><rect class="b " x="358" y="4853" width="214" height="24" rx="7"/><text x="465" y="4870">post.py</text></g>
+<g><title>pipelines/downloading/pre.py</title><rect class="b " x="358" y="4881" width="214" height="24" rx="7"/><text x="465" y="4898">pre.py</text></g>
+<rect class="b f" x="350" y="4939" width="230" height="262" rx="10"/><text class="n" x="360" y="4959">pipelines/drafting/</text>
+<g><title>pipelines/drafting/build_message.py</title><rect class="b " x="358" y="4969" width="214" height="24" rx="7"/><text x="465" y="4986">build_message.py</text></g>
+<g><title>pipelines/drafting/check_files.py</title><rect class="b " x="358" y="4997" width="214" height="24" rx="7"/><text x="465" y="5014">check_files.py</text></g>
+<g><title>pipelines/drafting/flow.py</title><rect class="b " x="358" y="5025" width="214" height="24" rx="7"/><text x="465" y="5042">flow.py</text></g>
+<g><title>pipelines/drafting/load_files.py</title><rect class="b " x="358" y="5053" width="214" height="24" rx="7"/><text x="465" y="5070">load_files.py</text></g>
+<g><title>pipelines/drafting/load_original.py</title><rect class="b " x="358" y="5081" width="214" height="24" rx="7"/><text x="465" y="5098">load_original.py</text></g>
+<g><title>pipelines/drafting/pick_recipients.py</title><rect class="b " x="358" y="5109" width="214" height="24" rx="7"/><text x="465" y="5126">pick_recipients.py</text></g>
+<g><title>pipelines/drafting/post.py</title><rect class="b " x="358" y="5137" width="214" height="24" rx="7"/><text x="465" y="5154">post.py</text></g>
+<g><title>pipelines/drafting/pre.py</title><rect class="b " x="358" y="5165" width="214" height="24" rx="7"/><text x="465" y="5182">pre.py</text></g>
+<rect class="b f" x="350" y="5223" width="230" height="150" rx="10"/><text class="n" x="360" y="5243">pipelines/failing/</text>
+<g><title>pipelines/failing/build_failure.py</title><rect class="b " x="358" y="5253" width="214" height="24" rx="7"/><text x="465" y="5270">build_failure.py</text></g>
+<g><title>pipelines/failing/flow.py</title><rect class="b " x="358" y="5281" width="214" height="24" rx="7"/><text x="465" y="5298">flow.py</text></g>
+<g><title>pipelines/failing/post.py</title><rect class="b " x="358" y="5309" width="214" height="24" rx="7"/><text x="465" y="5326">post.py</text></g>
+<g><title>pipelines/failing/pre.py</title><rect class="b " x="358" y="5337" width="214" height="24" rx="7"/><text x="465" y="5354">pre.py</text></g>
+<rect class="b f" x="350" y="5395" width="230" height="178" rx="10"/><text class="n" x="360" y="5415">pipelines/identifying/</text>
+<g><title>pipelines/identifying/flow.py</title><rect class="b " x="358" y="5425" width="214" height="24" rx="7"/><text x="465" y="5442">flow.py</text></g>
+<g><title>pipelines/identifying/load_profile.py</title><rect class="b " x="358" y="5453" width="214" height="24" rx="7"/><text x="465" y="5470">load_profile.py</text></g>
+<g><title>pipelines/identifying/match_owner.py</title><rect class="b " x="358" y="5481" width="214" height="24" rx="7"/><text x="465" y="5498">match_owner.py</text></g>
+<g><title>pipelines/identifying/post.py</title><rect class="b " x="358" y="5509" width="214" height="24" rx="7"/><text x="465" y="5526">post.py</text></g>
+<g><title>pipelines/identifying/pre.py</title><rect class="b " x="358" y="5537" width="214" height="24" rx="7"/><text x="465" y="5554">pre.py</text></g>
+<rect class="b f" x="350" y="5595" width="230" height="178" rx="10"/><text class="n" x="360" y="5615">pipelines/queueing/</text>
+<g><title>pipelines/queueing/flow.py</title><rect class="b " x="358" y="5625" width="214" height="24" rx="7"/><text x="465" y="5642">flow.py</text></g>
+<g><title>pipelines/queueing/load_queue.py</title><rect class="b " x="358" y="5653" width="214" height="24" rx="7"/><text x="465" y="5670">load_queue.py</text></g>
+<g><title>pipelines/queueing/pick_next.py</title><rect class="b " x="358" y="5681" width="214" height="24" rx="7"/><text x="465" y="5698">pick_next.py</text></g>
+<g><title>pipelines/queueing/post.py</title><rect class="b " x="358" y="5709" width="214" height="24" rx="7"/><text x="465" y="5726">post.py</text></g>
+<g><title>pipelines/queueing/pre.py</title><rect class="b " x="358" y="5737" width="214" height="24" rx="7"/><text x="465" y="5754">pre.py</text></g>
+<rect class="b f" x="350" y="5795" width="230" height="178" rx="10"/><text class="n" x="360" y="5815">pipelines/reading/</text>
+<g><title>pipelines/reading/fetch_mail.py</title><rect class="b " x="358" y="5825" width="214" height="24" rx="7"/><text x="465" y="5842">fetch_mail.py</text></g>
+<g><title>pipelines/reading/flow.py</title><rect class="b " x="358" y="5853" width="214" height="24" rx="7"/><text x="465" y="5870">flow.py</text></g>
+<g><title>pipelines/reading/post.py</title><rect class="b " x="358" y="5881" width="214" height="24" rx="7"/><text x="465" y="5898">post.py</text></g>
+<g><title>pipelines/reading/pre.py</title><rect class="b " x="358" y="5909" width="214" height="24" rx="7"/><text x="465" y="5926">pre.py</text></g>
+<g><title>pipelines/reading/trim_body.py</title><rect class="b " x="358" y="5937" width="214" height="24" rx="7"/><text x="465" y="5954">trim_body.py</text></g>
+<rect class="b f" x="350" y="5995" width="230" height="234" rx="10"/><text class="n" x="360" y="6015">pipelines/receiving/</text>
+<g><title>pipelines/receiving/bind_account.py</title><rect class="b " x="358" y="6025" width="214" height="24" rx="7"/><text x="465" y="6042">bind_account.py</text></g>
+<g><title>pipelines/receiving/flow.py</title><rect class="b " x="358" y="6053" width="214" height="24" rx="7"/><text x="465" y="6070">flow.py</text></g>
+<g><title>pipelines/receiving/load_policy.py</title><rect class="b " x="358" y="6081" width="214" height="24" rx="7"/><text x="465" y="6098">load_policy.py</text></g>
+<g><title>pipelines/receiving/parse_args.py</title><rect class="b " x="358" y="6109" width="214" height="24" rx="7"/><text x="465" y="6126">parse_args.py</text></g>
+<g><title>pipelines/receiving/pick_route.py</title><rect class="b " x="358" y="6137" width="214" height="24" rx="7"/><text x="465" y="6154">pick_route.py</text></g>
+<g><title>pipelines/receiving/post.py</title><rect class="b " x="358" y="6165" width="214" height="24" rx="7"/><text x="465" y="6182">post.py</text></g>
+<g><title>pipelines/receiving/pre.py</title><rect class="b " x="358" y="6193" width="214" height="24" rx="7"/><text x="465" y="6210">pre.py</text></g>
+<rect class="b f" x="350" y="6251" width="230" height="150" rx="10"/><text class="n" x="360" y="6271">pipelines/reconciling/</text>
+<g><title>pipelines/reconciling/find_sent.py</title><rect class="b " x="358" y="6281" width="214" height="24" rx="7"/><text x="465" y="6298">find_sent.py</text></g>
+<g><title>pipelines/reconciling/flow.py</title><rect class="b " x="358" y="6309" width="214" height="24" rx="7"/><text x="465" y="6326">flow.py</text></g>
+<g><title>pipelines/reconciling/post.py</title><rect class="b " x="358" y="6337" width="214" height="24" rx="7"/><text x="465" y="6354">post.py</text></g>
+<g><title>pipelines/reconciling/pre.py</title><rect class="b " x="358" y="6365" width="214" height="24" rx="7"/><text x="465" y="6382">pre.py</text></g>
+<rect class="b f" x="350" y="6423" width="230" height="122" rx="10"/><text class="n" x="360" y="6443">pipelines/sending/</text>
+<g><title>pipelines/sending/flow.py</title><rect class="b " x="358" y="6453" width="214" height="24" rx="7"/><text x="465" y="6470">flow.py</text></g>
+<g><title>pipelines/sending/post.py</title><rect class="b " x="358" y="6481" width="214" height="24" rx="7"/><text x="465" y="6498">post.py</text></g>
+<g><title>pipelines/sending/pre.py</title><rect class="b " x="358" y="6509" width="214" height="24" rx="7"/><text x="465" y="6526">pre.py</text></g>
+<rect class="b f" x="350" y="6567" width="230" height="150" rx="10"/><text class="n" x="360" y="6587">pipelines/serving_token/</text>
+<g><title>pipelines/serving_token/flow.py</title><rect class="b " x="358" y="6597" width="214" height="24" rx="7"/><text x="465" y="6614">flow.py</text></g>
+<g><title>pipelines/serving_token/load_secret.py</title><rect class="b " x="358" y="6625" width="214" height="24" rx="7"/><text x="465" y="6642">load_secret.py</text></g>
+<g><title>pipelines/serving_token/post.py</title><rect class="b " x="358" y="6653" width="214" height="24" rx="7"/><text x="465" y="6670">post.py</text></g>
+<g><title>pipelines/serving_token/pre.py</title><rect class="b " x="358" y="6681" width="214" height="24" rx="7"/><text x="465" y="6698">pre.py</text></g>
+<rect class="b f" x="350" y="6739" width="230" height="122" rx="10"/><text class="n" x="360" y="6759">pipelines/signing_in/</text>
+<g><title>pipelines/signing_in/flow.py</title><rect class="b " x="358" y="6769" width="214" height="24" rx="7"/><text x="465" y="6786">flow.py</text></g>
+<g><title>pipelines/signing_in/post.py</title><rect class="b " x="358" y="6797" width="214" height="24" rx="7"/><text x="465" y="6814">post.py</text></g>
+<g><title>pipelines/signing_in/pre.py</title><rect class="b " x="358" y="6825" width="214" height="24" rx="7"/><text x="465" y="6842">pre.py</text></g>
+<rect class="b f" x="350" y="6883" width="230" height="122" rx="10"/><text class="n" x="360" y="6903">pipelines/uploading/</text>
+<g><title>pipelines/uploading/flow.py</title><rect class="b " x="358" y="6913" width="214" height="24" rx="7"/><text x="465" y="6930">flow.py</text></g>
+<g><title>pipelines/uploading/post.py</title><rect class="b " x="358" y="6941" width="214" height="24" rx="7"/><text x="465" y="6958">post.py</text></g>
+<g><title>pipelines/uploading/pre.py</title><rect class="b " x="358" y="6969" width="214" height="24" rx="7"/><text x="465" y="6986">pre.py</text></g>
+<rect class="b f" x="350" y="7027" width="230" height="122" rx="10"/><text class="n" x="360" y="7047">pipelines/verifying/</text>
+<g><title>pipelines/verifying/flow.py</title><rect class="b " x="358" y="7057" width="214" height="24" rx="7"/><text x="465" y="7074">flow.py</text></g>
+<g><title>pipelines/verifying/post.py</title><rect class="b " x="358" y="7085" width="214" height="24" rx="7"/><text x="465" y="7102">post.py</text></g>
+<g><title>pipelines/verifying/pre.py</title><rect class="b " x="358" y="7113" width="214" height="24" rx="7"/><text x="465" y="7130">pre.py</text></g>
+</svg>

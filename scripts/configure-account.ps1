@@ -17,11 +17,14 @@ foreach ($tool in @('ortie', 'himalaya')) {
 }
 if ($AuthorizeOnly -and $ConfigureOnly) { throw 'Choose one setup mode.' }
 $python = Get-Command python -ErrorAction Stop
-$setupArgs = @('--provider', $Provider)
-if ($Account) { $setupArgs += @('--account', $Account) }
+if (-not $Account) { $Account = $Provider }
+if ($AuthorizeOnly) {
+    $setupArgs = @('sign-in', '--account', $Account)
+} else {
+    $setupArgs = @('add-account', '--account', $Account, '--provider', $Provider)
+    if ($OAuthClientFile) { $setupArgs += @('--oauth-client-file', $OAuthClientFile) }
+    if ($ConfigureOnly) { $setupArgs += '--configure-only' }
+}
 if ($BrowserProfile) { $setupArgs += @('--browser-profile', $BrowserProfile) }
-if ($OAuthClientFile) { $setupArgs += @('--oauth-client-file', $OAuthClientFile) }
-if ($AuthorizeOnly) { $setupArgs += '--authorize-only' }
-if ($ConfigureOnly) { $setupArgs += '--configure-only' }
-& $python.Source (Join-Path $projectRoot 'src\account_setup.py') @setupArgs
+& $python.Source (Join-Path $projectRoot 'src\main.py') @setupArgs
 exit $LASTEXITCODE
